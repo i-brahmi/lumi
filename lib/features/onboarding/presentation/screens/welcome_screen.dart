@@ -74,7 +74,7 @@ class _WelcomeLogo extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(Assets.logoMark, height: 20),
+        Image.asset(Assets.pacifier, height: 20),
         const SizedBox(width: 6),
         Text(
           l10n.appName,
