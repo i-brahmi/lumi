@@ -109,5 +109,78 @@
   "feeding": "Alimentation",
   "feedingDescription": "Suivre les séances d'alimentation",
   "sampleResults": "Résultats des échantillons",
-  "sampleResultsDescription": "Consulter les résultats des analyses"
+  "sampleResultsDescription": "Consulter les résultats des analyses",
+
+  "bodySignalsHeaderSubtitle": "Température, fréquence cardiaque et respiration.",
+  "heartRate": "Fréquence cardiaque",
+  "bpmUnit": "bpm",
+  "temperature": "Température",
+  "latestExampleReading": "Dernière mesure d'exemple",
+  "latestSessionReading": "Dernière mesure de session",
+  "breathingRhythm": "Rythme respiratoire",
+  "averageInThisExample": "Moyenne dans cet exemple",
+  "averageInLatestSession": "Moyenne de la dernière session",
+  "breathsPerMinUnit": "resp/min",
+  "illustrativeReadingsNote": "Mesures illustratives, non des valeurs cliniques de référence.",
+  "simulatedDeviceNote": "Mesures simulées depuis votre appareil Lumi connecté. Usage non clinique.",
+
+  "feedingHeaderSubtitle": "Schéma de succion et pH salivaire.",
+  "suckingPattern": "Schéma de succion",
+  "exampleActivityWaveform": "Onde d'activité d'exemple",
+  "latestSessionWaveform": "Onde d'activité de la dernière session",
+  "salivaryPh": "pH salivaire",
+  "exampleSessionReading": "Mesure d'exemple d'une session.",
+  "latestSessionPhReading": "Mesure relevée lors de la dernière session.",
+
+  "sampleResultsHeaderSubtitle": "Résultats enregistrés des échantillons salivaires.",
+  "respiratoryViruses": "Virus respiratoires",
+  "rsvLabel": "VRS",
+  "influenzaLabel": "Grippe (Influenza)",
+  "covid19Label": "COVID-19 (SARS-CoV-2)",
+  "bacteria": "Bactéries",
+  "strepLabel": "Streptocoque",
+  "complexProteins": "Protéines complexes",
+  "crpLabel": "CRP",
+  "cytokinesLabel": "Cytokines",
+  "statusNotTested": "Non testé",
+  "statusDetected": "Détecté",
+  "statusNotDetected": "Non détecté",
+  "statusInconclusive": "Non concluant",
+  "noTestResultsShownNote": "Aucun résultat de test affiché. Ceci n'est pas un diagnostic.",
+  "simulatedResultsFootnote": "Résultats simulés de votre appareil Lumi. Ceci n'est pas un diagnostic.",
+  "runNewSample": "Nouvel échantillon",
+
+  "adviceHeaderSubtitle": "Ce que signifient les résultats de votre bébé.",
+  "noSampleResultsYet": "Pas encore de résultats",
+  "noTestWasRunDescription": "Aucun test n'a été effectué. Ceci n'est pas un résultat négatif.",
+  "analyzingSampleTitle": "Analyse de l'échantillon…",
+  "analyzingSampleDescription": "Votre appareil Lumi collecte les mesures. Résultats prêts dans {seconds}s.",
+  "@analyzingSampleDescription": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleResultsReadyTitle": "Résultats prêts",
+  "sampleResultsReadyDescription": "Aucun marqueur testé n'a été détecté dans cet échantillon. Cela n'exclut pas une maladie.",
+  "whenResultAvailable": "Lorsqu'un résultat est disponible",
+  "detectedDescription": "Le test a trouvé le marqueur recherché. Demandez à votre pédiatre ce que cela signifie.",
+  "notDetectedDescription": "Le test n'a pas trouvé ce marqueur. Cela n'exclut pas une maladie.",
+  "inconclusiveDescription": "Le test n'a pas donné de réponse claire. Demandez à votre pédiatre s'il faut retester.",
+  "unwellPediatricianNote": "Si votre bébé semble souffrant, contactez votre pédiatre sans attendre un résultat dans l'application.",
+  "viewSampleResults": "Voir les résultats",
+
+  "deviceConnectedLabel": "Connecté",
+  "collectingResultsTitle": "Collecte des signaux et de l'échantillon…",
+  "collectingResultsCountdown": "Résultats prêts dans {seconds}s",
+  "@collectingResultsCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "justNow": "À l'instant",
+  "disconnectDevice": "Déconnecter"
 }

@@ -699,6 +699,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View laboratory sample results'**
   String get sampleResultsDescription;
+
+  /// No description provided for @bodySignalsHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature, heart rate and breathing.'**
+  String get bodySignalsHeaderSubtitle;
+
+  /// No description provided for @heartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get heartRate;
+
+  /// No description provided for @bpmUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'bpm'**
+  String get bpmUnit;
+
+  /// No description provided for @temperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get temperature;
+
+  /// No description provided for @latestExampleReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest example reading'**
+  String get latestExampleReading;
+
+  /// No description provided for @latestSessionReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest session reading'**
+  String get latestSessionReading;
+
+  /// No description provided for @breathingRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing rhythm'**
+  String get breathingRhythm;
+
+  /// No description provided for @averageInThisExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Average in this example'**
+  String get averageInThisExample;
+
+  /// No description provided for @averageInLatestSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Average in latest session'**
+  String get averageInLatestSession;
+
+  /// No description provided for @breathsPerMinUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'breaths/min'**
+  String get breathsPerMinUnit;
+
+  /// No description provided for @illustrativeReadingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative readings, not clinical reference values.'**
+  String get illustrativeReadingsNote;
+
+  /// No description provided for @simulatedDeviceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated readings from your connected Lumi device. Not for clinical use.'**
+  String get simulatedDeviceNote;
+
+  /// No description provided for @feedingHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sucking pattern and salivary pH.'**
+  String get feedingHeaderSubtitle;
+
+  /// No description provided for @suckingPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Sucking pattern'**
+  String get suckingPattern;
+
+  /// No description provided for @exampleActivityWaveform.
+  ///
+  /// In en, this message translates to:
+  /// **'Example activity waveform'**
+  String get exampleActivityWaveform;
+
+  /// No description provided for @latestSessionWaveform.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest session activity waveform'**
+  String get latestSessionWaveform;
+
+  /// No description provided for @salivaryPh.
+  ///
+  /// In en, this message translates to:
+  /// **'Salivary pH'**
+  String get salivaryPh;
+
+  /// No description provided for @exampleSessionReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Example reading from one session.'**
+  String get exampleSessionReading;
+
+  /// No description provided for @latestSessionPhReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured reading from latest session.'**
+  String get latestSessionPhReading;
+
+  /// No description provided for @sampleResultsHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded results from saliva samples.'**
+  String get sampleResultsHeaderSubtitle;
+
+  /// No description provided for @respiratoryViruses.
+  ///
+  /// In en, this message translates to:
+  /// **'Respiratory viruses'**
+  String get respiratoryViruses;
+
+  /// No description provided for @rsvLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'RSV'**
+  String get rsvLabel;
+
+  /// No description provided for @influenzaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Influenza (flu)'**
+  String get influenzaLabel;
+
+  /// No description provided for @covid19Label.
+  ///
+  /// In en, this message translates to:
+  /// **'COVID-19 (SARS-CoV-2)'**
+  String get covid19Label;
+
+  /// No description provided for @bacteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Bacteria'**
+  String get bacteria;
+
+  /// No description provided for @strepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Strep'**
+  String get strepLabel;
+
+  /// No description provided for @complexProteins.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex proteins'**
+  String get complexProteins;
+
+  /// No description provided for @crpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CRP'**
+  String get crpLabel;
+
+  /// No description provided for @cytokinesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cytokines'**
+  String get cytokinesLabel;
+
+  /// No description provided for @statusNotTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tested'**
+  String get statusNotTested;
+
+  /// No description provided for @statusDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected'**
+  String get statusDetected;
+
+  /// No description provided for @statusNotDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not detected'**
+  String get statusNotDetected;
+
+  /// No description provided for @statusInconclusive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inconclusive'**
+  String get statusInconclusive;
+
+  /// No description provided for @noTestResultsShownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No test results are shown. Not a diagnosis.'**
+  String get noTestResultsShownNote;
+
+  /// No description provided for @simulatedResultsFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated results from your Lumi device. Not a diagnosis.'**
+  String get simulatedResultsFootnote;
+
+  /// No description provided for @runNewSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Run new sample'**
+  String get runNewSample;
+
+  /// No description provided for @adviceHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your baby\'s sample results mean.'**
+  String get adviceHeaderSubtitle;
+
+  /// No description provided for @noSampleResultsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sample results yet'**
+  String get noSampleResultsYet;
+
+  /// No description provided for @noTestWasRunDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No test was run. This isn\'t a negative result.'**
+  String get noTestWasRunDescription;
+
+  /// No description provided for @analyzingSampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing saliva sample…'**
+  String get analyzingSampleTitle;
+
+  /// No description provided for @analyzingSampleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Lumi device is collecting measurements. Results will be ready in {seconds}s.'**
+  String analyzingSampleDescription(int seconds);
+
+  /// No description provided for @sampleResultsReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample results ready'**
+  String get sampleResultsReadyTitle;
+
+  /// No description provided for @sampleResultsReadyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No tested markers were detected in this sample. This doesn\'t rule out illness.'**
+  String get sampleResultsReadyDescription;
+
+  /// No description provided for @whenResultAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'When a result is available'**
+  String get whenResultAvailable;
+
+  /// No description provided for @detectedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The test found the marker it looked for. Ask your pediatrician what it means for your baby.'**
+  String get detectedDescription;
+
+  /// No description provided for @notDetectedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The test didn\'t find that marker. This doesn\'t rule out illness.'**
+  String get notDetectedDescription;
+
+  /// No description provided for @inconclusiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The test couldn\'t give a clear answer. Ask your pediatrician about retesting.'**
+  String get inconclusiveDescription;
+
+  /// No description provided for @unwellPediatricianNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If your baby seems unwell, contact their pediatrician instead of waiting for an app result.'**
+  String get unwellPediatricianNote;
+
+  /// No description provided for @viewSampleResults.
+  ///
+  /// In en, this message translates to:
+  /// **'View sample results'**
+  String get viewSampleResults;
+
+  /// No description provided for @deviceConnectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get deviceConnectedLabel;
+
+  /// No description provided for @collectingResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collecting signals & saliva sample…'**
+  String get collectingResultsTitle;
+
+  /// No description provided for @collectingResultsCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Results ready in {seconds}s'**
+  String collectingResultsCountdown(int seconds);
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @disconnectDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnectDevice;
 }
 
 class _AppLocalizationsDelegate

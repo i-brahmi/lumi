@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:lume/constants/app_assets.dart';
 import 'package:lume/core/localization/app_localizations.dart';
+import 'package:lume/core/theme/app_colors.dart';
 
 class LumiShared {
   static Widget logo(BuildContext context) {
-    // Replace with your Assets logo when ready.
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          Icons.bubble_chart_rounded,
-          color: Theme.of(context).colorScheme.primary,
-          size: 21,
+        Image.asset(
+          Assets.pacifier,
+          height: 20,
+          errorBuilder: (_, _, _) => Icon(
+            Icons.bubble_chart_rounded,
+            color: theme.colorScheme.primary,
+            size: 20,
+          ),
         ),
-        const SizedBox(width: 5),
+        const SizedBox(width: 6),
         Text(
-          'LUMI',
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          l10n.appName,
+          style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
-            color: Theme.of(context).colorScheme.primary,
+            letterSpacing: 1.1,
+            color: theme.colorScheme.primary,
           ),
         ),
       ],
@@ -182,6 +190,94 @@ class LumiShared {
       ),
     );
   }
+
+  static Widget footnoteWithDot(BuildContext context, String text) {
+    final theme = Theme.of(context);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: AppColors.secondary,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontSize: 12,
+              height: 1.4,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  static Widget collectingBanner({
+    required BuildContext context,
+    required String title,
+    required String subtitle,
+    required double progress,
+  }) {
+    final theme = Theme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                subtitle,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(value: progress, minHeight: 4),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class LumiBottomNavigation extends StatelessWidget {
@@ -200,13 +296,21 @@ class LumiBottomNavigation extends StatelessWidget {
 
     final items = [
       (Icons.home_outlined, Icons.home_rounded, l10n.navHome),
-      (Icons.sensors_outlined, Icons.sensors_rounded, l10n.navDetection),
-      (Icons.analytics_outlined, Icons.analytics_rounded, l10n.navAnalysis),
-      (Icons.bar_chart_outlined, Icons.bar_chart_rounded, l10n.navStatistics),
-      (Icons.lightbulb_outline, Icons.lightbulb, l10n.navAdvice),
+      (Icons.monitor_heart_outlined, Icons.monitor_heart, l10n.navDetection),
+      (Icons.show_chart_rounded, Icons.show_chart_rounded, l10n.navAnalysis),
+      (Icons.bar_chart_rounded, Icons.bar_chart_rounded, l10n.navStatistics),
+      (
+        Icons.chat_bubble_outline_rounded,
+        Icons.chat_bubble_rounded,
+        l10n.navAdvice,
+      ),
     ];
 
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final pillColor = isDark
+        ? theme.colorScheme.primary.withValues(alpha: 0.22)
+        : AppColors.primaryLight.withValues(alpha: 0.65);
 
     return Container(
       decoration: BoxDecoration(
@@ -218,60 +322,55 @@ class LumiBottomNavigation extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 64,
+          height: 68,
           child: Row(
             children: List.generate(items.length, (index) {
               final selected = currentIndex == index;
               final item = items[index];
+              final contentColor = selected
+                  ? theme.colorScheme.onSurface
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.6);
 
               return Expanded(
                 child: InkWell(
                   onTap: () => onTap(index),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 13,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? theme.colorScheme.primary.withValues(
-                                  alpha: 0.15,
-                                )
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Icon(
-                          selected ? item.$2 : item.$1,
-                          size: 19,
-                          color: selected
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.onSurface.withValues(
-                                  alpha: 0.6,
-                                ),
-                        ),
+                  borderRadius: BorderRadius.circular(24),
+                  child: Center(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 7,
                       ),
-                      const SizedBox(height: 3),
-                      Text(
-                        item.$3,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          fontSize: 9,
-                          fontWeight: selected
-                              ? FontWeight.w700
-                              : FontWeight.w400,
-                          color: selected
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.onSurface.withValues(
-                                  alpha: 0.65,
-                                ),
-                        ),
+                      decoration: BoxDecoration(
+                        color: selected ? pillColor : Colors.transparent,
+                        borderRadius: BorderRadius.circular(24),
                       ),
-                    ],
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            selected ? item.$2 : item.$1,
+                            size: 20,
+                            color: contentColor,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            item.$3,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              fontSize: 10,
+                              fontWeight: selected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: contentColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               );

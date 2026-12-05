@@ -331,4 +331,182 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleResultsDescription => 'View laboratory sample results';
+
+  @override
+  String get bodySignalsHeaderSubtitle =>
+      'Temperature, heart rate and breathing.';
+
+  @override
+  String get heartRate => 'Heart rate';
+
+  @override
+  String get bpmUnit => 'bpm';
+
+  @override
+  String get temperature => 'Temperature';
+
+  @override
+  String get latestExampleReading => 'Latest example reading';
+
+  @override
+  String get latestSessionReading => 'Latest session reading';
+
+  @override
+  String get breathingRhythm => 'Breathing rhythm';
+
+  @override
+  String get averageInThisExample => 'Average in this example';
+
+  @override
+  String get averageInLatestSession => 'Average in latest session';
+
+  @override
+  String get breathsPerMinUnit => 'breaths/min';
+
+  @override
+  String get illustrativeReadingsNote =>
+      'Illustrative readings, not clinical reference values.';
+
+  @override
+  String get simulatedDeviceNote =>
+      'Simulated readings from your connected Lumi device. Not for clinical use.';
+
+  @override
+  String get feedingHeaderSubtitle => 'Sucking pattern and salivary pH.';
+
+  @override
+  String get suckingPattern => 'Sucking pattern';
+
+  @override
+  String get exampleActivityWaveform => 'Example activity waveform';
+
+  @override
+  String get latestSessionWaveform => 'Latest session activity waveform';
+
+  @override
+  String get salivaryPh => 'Salivary pH';
+
+  @override
+  String get exampleSessionReading => 'Example reading from one session.';
+
+  @override
+  String get latestSessionPhReading => 'Measured reading from latest session.';
+
+  @override
+  String get sampleResultsHeaderSubtitle =>
+      'Recorded results from saliva samples.';
+
+  @override
+  String get respiratoryViruses => 'Respiratory viruses';
+
+  @override
+  String get rsvLabel => 'RSV';
+
+  @override
+  String get influenzaLabel => 'Influenza (flu)';
+
+  @override
+  String get covid19Label => 'COVID-19 (SARS-CoV-2)';
+
+  @override
+  String get bacteria => 'Bacteria';
+
+  @override
+  String get strepLabel => 'Strep';
+
+  @override
+  String get complexProteins => 'Complex proteins';
+
+  @override
+  String get crpLabel => 'CRP';
+
+  @override
+  String get cytokinesLabel => 'Cytokines';
+
+  @override
+  String get statusNotTested => 'Not tested';
+
+  @override
+  String get statusDetected => 'Detected';
+
+  @override
+  String get statusNotDetected => 'Not detected';
+
+  @override
+  String get statusInconclusive => 'Inconclusive';
+
+  @override
+  String get noTestResultsShownNote =>
+      'No test results are shown. Not a diagnosis.';
+
+  @override
+  String get simulatedResultsFootnote =>
+      'Simulated results from your Lumi device. Not a diagnosis.';
+
+  @override
+  String get runNewSample => 'Run new sample';
+
+  @override
+  String get adviceHeaderSubtitle => 'What your baby\'s sample results mean.';
+
+  @override
+  String get noSampleResultsYet => 'No sample results yet';
+
+  @override
+  String get noTestWasRunDescription =>
+      'No test was run. This isn\'t a negative result.';
+
+  @override
+  String get analyzingSampleTitle => 'Analyzing saliva sample…';
+
+  @override
+  String analyzingSampleDescription(int seconds) {
+    return 'Your Lumi device is collecting measurements. Results will be ready in ${seconds}s.';
+  }
+
+  @override
+  String get sampleResultsReadyTitle => 'Sample results ready';
+
+  @override
+  String get sampleResultsReadyDescription =>
+      'No tested markers were detected in this sample. This doesn\'t rule out illness.';
+
+  @override
+  String get whenResultAvailable => 'When a result is available';
+
+  @override
+  String get detectedDescription =>
+      'The test found the marker it looked for. Ask your pediatrician what it means for your baby.';
+
+  @override
+  String get notDetectedDescription =>
+      'The test didn\'t find that marker. This doesn\'t rule out illness.';
+
+  @override
+  String get inconclusiveDescription =>
+      'The test couldn\'t give a clear answer. Ask your pediatrician about retesting.';
+
+  @override
+  String get unwellPediatricianNote =>
+      'If your baby seems unwell, contact their pediatrician instead of waiting for an app result.';
+
+  @override
+  String get viewSampleResults => 'View sample results';
+
+  @override
+  String get deviceConnectedLabel => 'Connected';
+
+  @override
+  String get collectingResultsTitle => 'Collecting signals & saliva sample…';
+
+  @override
+  String collectingResultsCountdown(int seconds) {
+    return 'Results ready in ${seconds}s';
+  }
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String get disconnectDevice => 'Disconnect';
 }

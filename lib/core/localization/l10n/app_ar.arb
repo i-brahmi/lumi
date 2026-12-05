@@ -111,6 +111,78 @@
   "feeding": "التغذية",
   "feedingDescription": "تتبع جلسات التغذية",
   "sampleResults": "نتائج العينات",
-  "sampleResultsDescription": "عرض نتائج التحاليل المخبرية"
+  "sampleResultsDescription": "عرض نتائج التحاليل المخبرية",
 
+  "bodySignalsHeaderSubtitle": "درجة الحرارة ومعدل ضربات القلب والتنفس.",
+  "heartRate": "معدل ضربات القلب",
+  "bpmUnit": "نبضة/د",
+  "temperature": "درجة الحرارة",
+  "latestExampleReading": "أحدث قراءة تجريبية",
+  "latestSessionReading": "أحدث قراءة للجلسة",
+  "breathingRhythm": "معدل التنفس",
+  "averageInThisExample": "المتوسط في هذا المثال",
+  "averageInLatestSession": "المتوسط في أحدث جلسة",
+  "breathsPerMinUnit": "نفس/دقيقة",
+  "illustrativeReadingsNote": "قراءات توضيحية وليست قيماً مرجعية طبية.",
+  "simulatedDeviceNote": "قراءات محاكاة من جهاز لومي المتصل. ليست للاستخدام الطبي.",
+
+  "feedingHeaderSubtitle": "نمط المص ودرجة حموضة اللعاب.",
+  "suckingPattern": "نمط المص",
+  "exampleActivityWaveform": "موجة نشاط تجريبية",
+  "latestSessionWaveform": "موجة نشاط أحدث جلسة",
+  "salivaryPh": "حموضة اللعاب (pH)",
+  "exampleSessionReading": "قراءة تجريبية من جلسة واحدة.",
+  "latestSessionPhReading": "قراءة مقاسة من أحدث جلسة.",
+
+  "sampleResultsHeaderSubtitle": "النتائج المسجلة لعينات اللعاب.",
+  "respiratoryViruses": "الفيروسات التنفسية",
+  "rsvLabel": "RSV",
+  "influenzaLabel": "الإنفلونزا",
+  "covid19Label": "كوفيد-19 (SARS-CoV-2)",
+  "bacteria": "البكتيريا",
+  "strepLabel": "المكورات العقدية",
+  "complexProteins": "البروتينات المعقدة",
+  "crpLabel": "CRP",
+  "cytokinesLabel": "السيتوكينات",
+  "statusNotTested": "لم يُختبر",
+  "statusDetected": "تم الكشف",
+  "statusNotDetected": "غير مكتشف",
+  "statusInconclusive": "غير حاسم",
+  "noTestResultsShownNote": "لا توجد نتائج اختبارات معروضة. هذا ليس تشخيصاً.",
+  "simulatedResultsFootnote": "نتائج محاكاة من جهاز لومي. هذا ليس تشخيصاً طبياً.",
+  "runNewSample": "اختبار عينة جديدة",
+
+  "adviceHeaderSubtitle": "ما تعنيه نتائج عينات طفلك.",
+  "noSampleResultsYet": "لا توجد نتائج عينات بعد",
+  "noTestWasRunDescription": "لم يتم إجراء أي اختبار. هذه ليست نتيجة سلبية.",
+  "analyzingSampleTitle": "جارٍ تحليل عينة اللعاب…",
+  "analyzingSampleDescription": "يقوم جهاز لومي بجمع القياسات. ستكون النتائج جاهزة خلال {seconds} ث.",
+  "@analyzingSampleDescription": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleResultsReadyTitle": "نتائج العينة جاهزة",
+  "sampleResultsReadyDescription": "لم يتم الكشف عن أي مؤشرات مختبرة في هذه العينة. هذا لا ينفي وجود مرض.",
+  "whenResultAvailable": "عند توفر نتيجة",
+  "detectedDescription": "عثر الاختبار على المؤشر المطلوب. استشر طبيب الأطفال حول ما يعنيه لطفلك.",
+  "notDetectedDescription": "لم يعثر الاختبار على هذا المؤشر. هذا لا ينفي احتمال وجود مرض.",
+  "inconclusiveDescription": "لم يتمكن الاختبار من إعطاء إجابة واضحة. اسأل طبيب الأطفال عن إعادة الاختبار.",
+  "unwellPediatricianNote": "إذا بدا طفلك متعباً، تواصل مع طبيب الأطفال بدلاً من انتظار نتيجة التطبيق.",
+  "viewSampleResults": "عرض نتائج العينات",
+
+  "deviceConnectedLabel": "متصل",
+  "collectingResultsTitle": "جارٍ جمع الإشارات وعينة اللعاب…",
+  "collectingResultsCountdown": "النتائج جاهزة خلال {seconds} ث",
+  "@collectingResultsCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "justNow": "الآن",
+  "disconnectDevice": "فصل الجهاز"
 }

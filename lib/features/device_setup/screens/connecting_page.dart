@@ -4,6 +4,7 @@ import 'package:lume/features/device_setup/cubit/device_connection_cubit.dart';
 import 'package:lume/features/device_setup/data/services/ble_device_service.dart';
 import 'package:lume/features/device_setup/presentation/models/discovered_device.dart';
 import 'package:lume/features/device_setup/screens/connecting_screen.dart';
+import 'package:lume/features/home/cubit/device_session_cubit.dart';
 
 class ConnectingPage extends StatelessWidget {
   const ConnectingPage({
@@ -29,6 +30,7 @@ class ConnectingPage extends StatelessWidget {
         listener: (context, status) {
           switch (status) {
             case ConnectionStatus.connected:
+              context.read<DeviceSessionCubit>().startSessionWithDevice(device);
               onConnected();
             case ConnectionStatus.failed:
               onFailed();

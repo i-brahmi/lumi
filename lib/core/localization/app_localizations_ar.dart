@@ -325,4 +325,181 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sampleResultsDescription => 'عرض نتائج التحاليل المخبرية';
+
+  @override
+  String get bodySignalsHeaderSubtitle =>
+      'درجة الحرارة ومعدل ضربات القلب والتنفس.';
+
+  @override
+  String get heartRate => 'معدل ضربات القلب';
+
+  @override
+  String get bpmUnit => 'نبضة/د';
+
+  @override
+  String get temperature => 'درجة الحرارة';
+
+  @override
+  String get latestExampleReading => 'أحدث قراءة تجريبية';
+
+  @override
+  String get latestSessionReading => 'أحدث قراءة للجلسة';
+
+  @override
+  String get breathingRhythm => 'معدل التنفس';
+
+  @override
+  String get averageInThisExample => 'المتوسط في هذا المثال';
+
+  @override
+  String get averageInLatestSession => 'المتوسط في أحدث جلسة';
+
+  @override
+  String get breathsPerMinUnit => 'نفس/دقيقة';
+
+  @override
+  String get illustrativeReadingsNote =>
+      'قراءات توضيحية وليست قيماً مرجعية طبية.';
+
+  @override
+  String get simulatedDeviceNote =>
+      'قراءات محاكاة من جهاز لومي المتصل. ليست للاستخدام الطبي.';
+
+  @override
+  String get feedingHeaderSubtitle => 'نمط المص ودرجة حموضة اللعاب.';
+
+  @override
+  String get suckingPattern => 'نمط المص';
+
+  @override
+  String get exampleActivityWaveform => 'موجة نشاط تجريبية';
+
+  @override
+  String get latestSessionWaveform => 'موجة نشاط أحدث جلسة';
+
+  @override
+  String get salivaryPh => 'حموضة اللعاب (pH)';
+
+  @override
+  String get exampleSessionReading => 'قراءة تجريبية من جلسة واحدة.';
+
+  @override
+  String get latestSessionPhReading => 'قراءة مقاسة من أحدث جلسة.';
+
+  @override
+  String get sampleResultsHeaderSubtitle => 'النتائج المسجلة لعينات اللعاب.';
+
+  @override
+  String get respiratoryViruses => 'الفيروسات التنفسية';
+
+  @override
+  String get rsvLabel => 'RSV';
+
+  @override
+  String get influenzaLabel => 'الإنفلونزا';
+
+  @override
+  String get covid19Label => 'كوفيد-19 (SARS-CoV-2)';
+
+  @override
+  String get bacteria => 'البكتيريا';
+
+  @override
+  String get strepLabel => 'المكورات العقدية';
+
+  @override
+  String get complexProteins => 'البروتينات المعقدة';
+
+  @override
+  String get crpLabel => 'CRP';
+
+  @override
+  String get cytokinesLabel => 'السيتوكينات';
+
+  @override
+  String get statusNotTested => 'لم يُختبر';
+
+  @override
+  String get statusDetected => 'تم الكشف';
+
+  @override
+  String get statusNotDetected => 'غير مكتشف';
+
+  @override
+  String get statusInconclusive => 'غير حاسم';
+
+  @override
+  String get noTestResultsShownNote =>
+      'لا توجد نتائج اختبارات معروضة. هذا ليس تشخيصاً.';
+
+  @override
+  String get simulatedResultsFootnote =>
+      'نتائج محاكاة من جهاز لومي. هذا ليس تشخيصاً طبياً.';
+
+  @override
+  String get runNewSample => 'اختبار عينة جديدة';
+
+  @override
+  String get adviceHeaderSubtitle => 'ما تعنيه نتائج عينات طفلك.';
+
+  @override
+  String get noSampleResultsYet => 'لا توجد نتائج عينات بعد';
+
+  @override
+  String get noTestWasRunDescription =>
+      'لم يتم إجراء أي اختبار. هذه ليست نتيجة سلبية.';
+
+  @override
+  String get analyzingSampleTitle => 'جارٍ تحليل عينة اللعاب…';
+
+  @override
+  String analyzingSampleDescription(int seconds) {
+    return 'يقوم جهاز لومي بجمع القياسات. ستكون النتائج جاهزة خلال $seconds ث.';
+  }
+
+  @override
+  String get sampleResultsReadyTitle => 'نتائج العينة جاهزة';
+
+  @override
+  String get sampleResultsReadyDescription =>
+      'لم يتم الكشف عن أي مؤشرات مختبرة في هذه العينة. هذا لا ينفي وجود مرض.';
+
+  @override
+  String get whenResultAvailable => 'عند توفر نتيجة';
+
+  @override
+  String get detectedDescription =>
+      'عثر الاختبار على المؤشر المطلوب. استشر طبيب الأطفال حول ما يعنيه لطفلك.';
+
+  @override
+  String get notDetectedDescription =>
+      'لم يعثر الاختبار على هذا المؤشر. هذا لا ينفي احتمال وجود مرض.';
+
+  @override
+  String get inconclusiveDescription =>
+      'لم يتمكن الاختبار من إعطاء إجابة واضحة. اسأل طبيب الأطفال عن إعادة الاختبار.';
+
+  @override
+  String get unwellPediatricianNote =>
+      'إذا بدا طفلك متعباً، تواصل مع طبيب الأطفال بدلاً من انتظار نتيجة التطبيق.';
+
+  @override
+  String get viewSampleResults => 'عرض نتائج العينات';
+
+  @override
+  String get deviceConnectedLabel => 'متصل';
+
+  @override
+  String get collectingResultsTitle => 'جارٍ جمع الإشارات وعينة اللعاب…';
+
+  @override
+  String collectingResultsCountdown(int seconds) {
+    return 'النتائج جاهزة خلال $seconds ث';
+  }
+
+  @override
+  String get justNow => 'الآن';
+
+  @override
+  String get disconnectDevice => 'فصل الجهاز';
 }

@@ -26,10 +26,33 @@ class BleConnectionException implements Exception {
 
 /// App-wide singleton: owns permissions, scanning and the active connection.
 class BleDeviceService {
-  BleDeviceService({ble.FlutterReactiveBle? reactiveBle})
-    : _ble = reactiveBle ?? ble.FlutterReactiveBle();
+  BleDeviceService({
+    ble.FlutterReactiveBle? reactiveBle,
+    this.enableDummyDevice = true,
+  }) : _bleInstance = reactiveBle;
 
-  final ble.FlutterReactiveBle _ble;
+  static const DiscoveredDevice dummyDevice = DiscoveredDevice(
+    id: 'lumi-dummy-001',
+    name: 'Lumi Pacifier (Demo)',
+    rssi: -42,
+  );
+
+  static bool isDummyDevice(String deviceId) => deviceId == dummyDevice.id;
+
+  ble.FlutterReactiveBle? _bleInstance;
+  final bool enableDummyDevice;
+
+  ble.FlutterReactiveBle? get _ble {
+    if (_bleInstance != null) return _bleInstance;
+    if (enableDummyDevice && !Platform.isAndroid && !Platform.isIOS) {
+      return null;
+    }
+    try {
+      return _bleInstance ??= ble.FlutterReactiveBle();
+    } catch (_) {
+      return null;
+    }
+  }
 
   StreamSubscription<ble.ConnectionStateUpdate>? _connection;
   Completer<void>? _pendingConnect;
@@ -37,11 +60,23 @@ class BleDeviceService {
   // ---------------------------------------------------------------- access
 
   /// Emits whether Bluetooth (and location, where required) is usable.
-  Stream<bool> get readiness =>
-      _ble.statusStream.map((status) => status == ble.BleStatus.ready);
+  Stream<bool> get readiness {
+    if (enableDummyDevice) {
+      return Stream<bool>.value(true);
+    }
+    final instance = _ble;
+    if (instance == null) {
+      return Stream<bool>.value(false);
+    }
+    return instance.statusStream.map((status) => status == ble.BleStatus.ready);
+  }
 
   /// Requests runtime permissions, then checks the Bluetooth/location state.
   Future<BleAccess> ensureAccess() async {
+    if (enableDummyDevice) {
+      return BleAccess.granted;
+    }
+
     final permissions = await _requiredPermissions();
     final statuses = await permissions.request();
 
@@ -79,28 +114,80 @@ class BleDeviceService {
   }
 
   Future<ble.BleStatus> _currentStatus() async {
-    final current = _ble.status;
+    final instance = _ble;
+    if (instance == null) return ble.BleStatus.unsupported;
+
+    final current = instance.status;
     if (current == ble.BleStatus.ready) return current;
 
-    return _ble.statusStream
+    return instance.statusStream
         .firstWhere((s) => s != ble.BleStatus.unknown)
-        .timeout(const Duration(seconds: 2), onTimeout: () => _ble.status);
+        .timeout(const Duration(seconds: 2), onTimeout: () => instance.status);
   }
 
   // ------------------------------------------------------------------ scan
 
-  /// Streams every named BLE device in range until the subscription is
-  /// cancelled (cancelling stops the scan).
+  /// Streams every named BLE device in range (and the demo Lumi device when
+  /// [enableDummyDevice] is enabled) until the subscription is cancelled.
   Stream<DiscoveredDevice> scan() {
-    return _ble
-        .scanForDevices(
-          withServices: const [],
-          scanMode: ble.ScanMode.lowLatency,
-        )
-        .where((d) => d.name.trim().isNotEmpty)
-        .map(
-          (d) => DiscoveredDevice(id: d.id, name: d.name.trim(), rssi: d.rssi),
-        );
+    late final StreamController<DiscoveredDevice> controller;
+    Timer? dummyTimer;
+    StreamSubscription<ble.DiscoveredDevice>? bleSub;
+
+    controller = StreamController<DiscoveredDevice>(
+      onListen: () {
+        if (enableDummyDevice) {
+          dummyTimer = Timer(const Duration(milliseconds: 500), () {
+            if (!controller.isClosed) {
+              controller.add(dummyDevice);
+            }
+          });
+        }
+
+        final instance = _ble;
+        if (instance != null &&
+            (!enableDummyDevice || Platform.isAndroid || Platform.isIOS)) {
+          try {
+            if (!enableDummyDevice || instance.status == ble.BleStatus.ready) {
+              bleSub = instance
+                  .scanForDevices(
+                    withServices: const [],
+                    scanMode: ble.ScanMode.lowLatency,
+                  )
+                  .where((d) => d.name.trim().isNotEmpty)
+                  .listen(
+                    (d) {
+                      if (!controller.isClosed) {
+                        controller.add(
+                          DiscoveredDevice(
+                            id: d.id,
+                            name: d.name.trim(),
+                            rssi: d.rssi,
+                          ),
+                        );
+                      }
+                    },
+                    onError: (Object error) {
+                      if (!enableDummyDevice && !controller.isClosed) {
+                        controller.addError(error);
+                      }
+                    },
+                  );
+            }
+          } catch (error) {
+            if (!enableDummyDevice && !controller.isClosed) {
+              controller.addError(error);
+            }
+          }
+        }
+      },
+      onCancel: () async {
+        dummyTimer?.cancel();
+        await bleSub?.cancel();
+      },
+    );
+
+    return controller.stream;
   }
 
   // --------------------------------------------------------------- connect
@@ -116,7 +203,29 @@ class BleDeviceService {
     final pending = Completer<void>();
     _pendingConnect = pending;
 
-    _connection = _ble
+    if (isDummyDevice(deviceId)) {
+      final timer = Timer(const Duration(milliseconds: 1400), () {
+        if (!pending.isCompleted) {
+          pending.complete();
+        }
+      });
+
+      try {
+        await pending.future;
+      } catch (_) {
+        timer.cancel();
+        await disconnect();
+        rethrow;
+      }
+      return;
+    }
+
+    final instance = _ble;
+    if (instance == null) {
+      throw const BleConnectionException('BLE unavailable on this platform');
+    }
+
+    _connection = instance
         .connectToDevice(id: deviceId, connectionTimeout: timeout)
         .listen(
           (update) {

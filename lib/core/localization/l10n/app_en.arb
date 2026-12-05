@@ -109,5 +109,78 @@
   "feeding": "Feeding",
   "feedingDescription": "Track feeding sessions",
   "sampleResults": "Sample results",
-  "sampleResultsDescription": "View laboratory sample results"
+  "sampleResultsDescription": "View laboratory sample results",
+
+  "bodySignalsHeaderSubtitle": "Temperature, heart rate and breathing.",
+  "heartRate": "Heart rate",
+  "bpmUnit": "bpm",
+  "temperature": "Temperature",
+  "latestExampleReading": "Latest example reading",
+  "latestSessionReading": "Latest session reading",
+  "breathingRhythm": "Breathing rhythm",
+  "averageInThisExample": "Average in this example",
+  "averageInLatestSession": "Average in latest session",
+  "breathsPerMinUnit": "breaths/min",
+  "illustrativeReadingsNote": "Illustrative readings, not clinical reference values.",
+  "simulatedDeviceNote": "Simulated readings from your connected Lumi device. Not for clinical use.",
+
+  "feedingHeaderSubtitle": "Sucking pattern and salivary pH.",
+  "suckingPattern": "Sucking pattern",
+  "exampleActivityWaveform": "Example activity waveform",
+  "latestSessionWaveform": "Latest session activity waveform",
+  "salivaryPh": "Salivary pH",
+  "exampleSessionReading": "Example reading from one session.",
+  "latestSessionPhReading": "Measured reading from latest session.",
+
+  "sampleResultsHeaderSubtitle": "Recorded results from saliva samples.",
+  "respiratoryViruses": "Respiratory viruses",
+  "rsvLabel": "RSV",
+  "influenzaLabel": "Influenza (flu)",
+  "covid19Label": "COVID-19 (SARS-CoV-2)",
+  "bacteria": "Bacteria",
+  "strepLabel": "Strep",
+  "complexProteins": "Complex proteins",
+  "crpLabel": "CRP",
+  "cytokinesLabel": "Cytokines",
+  "statusNotTested": "Not tested",
+  "statusDetected": "Detected",
+  "statusNotDetected": "Not detected",
+  "statusInconclusive": "Inconclusive",
+  "noTestResultsShownNote": "No test results are shown. Not a diagnosis.",
+  "simulatedResultsFootnote": "Simulated results from your Lumi device. Not a diagnosis.",
+  "runNewSample": "Run new sample",
+
+  "adviceHeaderSubtitle": "What your baby's sample results mean.",
+  "noSampleResultsYet": "No sample results yet",
+  "noTestWasRunDescription": "No test was run. This isn't a negative result.",
+  "analyzingSampleTitle": "Analyzing saliva sample…",
+  "analyzingSampleDescription": "Your Lumi device is collecting measurements. Results will be ready in {seconds}s.",
+  "@analyzingSampleDescription": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleResultsReadyTitle": "Sample results ready",
+  "sampleResultsReadyDescription": "No tested markers were detected in this sample. This doesn't rule out illness.",
+  "whenResultAvailable": "When a result is available",
+  "detectedDescription": "The test found the marker it looked for. Ask your pediatrician what it means for your baby.",
+  "notDetectedDescription": "The test didn't find that marker. This doesn't rule out illness.",
+  "inconclusiveDescription": "The test couldn't give a clear answer. Ask your pediatrician about retesting.",
+  "unwellPediatricianNote": "If your baby seems unwell, contact their pediatrician instead of waiting for an app result.",
+  "viewSampleResults": "View sample results",
+
+  "deviceConnectedLabel": "Connected",
+  "collectingResultsTitle": "Collecting signals & saliva sample…",
+  "collectingResultsCountdown": "Results ready in {seconds}s",
+  "@collectingResultsCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "justNow": "Just now",
+  "disconnectDevice": "Disconnect"
 }

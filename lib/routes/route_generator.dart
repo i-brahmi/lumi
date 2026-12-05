@@ -218,10 +218,7 @@ class RouteGenerator {
           (context) => HomeSessionScreen(
             onNavigationTap: (index) =>
                 _goToHomeTab(context, index, sessionHome: true),
-            onOpenMeasurement: (index) {
-              // Connect these callbacks when the measurement
-              // detail routes are implemented.
-            },
+            onOpenMeasurement: (index) => _goToHomeTab(context, index + 1),
           ),
         );
 

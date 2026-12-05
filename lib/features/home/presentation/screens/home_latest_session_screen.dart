@@ -41,6 +41,7 @@ class HomeSessionScreen extends StatelessWidget {
             imageAsset: sessionImageAsset,
             time: sessionTime ?? l10n.defaultSessionTime,
             duration: sessionDuration ?? l10n.defaultSessionDuration,
+            onExplore: () => onOpenMeasurement(0),
           ),
 
           const SizedBox(height: 20),
@@ -84,11 +85,13 @@ class _LatestSessionCard extends StatelessWidget {
   const _LatestSessionCard({
     required this.time,
     required this.duration,
+    required this.onExplore,
     this.imageAsset,
   });
 
   final String time;
   final String duration;
+  final VoidCallback onExplore;
   final String? imageAsset;
 
   @override
@@ -120,7 +123,7 @@ class _LatestSessionCard extends StatelessWidget {
                 Text(duration, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 12),
                 InkWell(
-                  onTap: () {},
+                  onTap: onExplore,
                   child: Text(
                     l10n.exploreSession,
                     style: theme.textTheme.labelMedium?.copyWith(

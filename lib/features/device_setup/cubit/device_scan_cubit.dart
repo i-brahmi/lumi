@@ -8,7 +8,7 @@ import 'package:lume/features/device_setup/presentation/models/discovered_device
 class DeviceScanCubit extends Cubit<DeviceScanState> {
   DeviceScanCubit(this._service) : super(const DeviceScanState());
 
-  static const Duration _scanDuration = Duration(seconds: 15);
+  static const Duration _scanDuration = Duration(seconds: 6);
 
   final BleDeviceService _service;
   final Map<String, DiscoveredDevice> _found = {};
