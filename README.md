@@ -117,8 +117,6 @@ lib/
             └── advice_screen.dart            # Sample guidance & result interpretation
 ```
 
-> **Note:** `lib/l10n/` and `lib/features/home/presentation/screens/home_empty_screen.dart` are currently empty placeholder files. Active ARB files live in `lib/core/localization/l10n/` as configured in `l10n.yaml`.
-
 ---
 
 ## Architecture & State Management
