@@ -210,10 +210,7 @@ class _SignalMetricCard extends StatelessWidget {
 }
 
 class _HeartRateAreaChart extends StatelessWidget {
-  const _HeartRateAreaChart({
-    required this.values,
-    required this.timeLabels,
-  });
+  const _HeartRateAreaChart({required this.values, required this.timeLabels});
 
   final List<double> values;
   final List<String> timeLabels;
@@ -321,7 +318,11 @@ class _HeartRateAreaPainter extends CustomPainter {
     final baselinePaint = Paint()
       ..color = baselineColor
       ..strokeWidth = 1;
-    canvas.drawLine(Offset(0, bottomY), Offset(size.width, bottomY), baselinePaint);
+    canvas.drawLine(
+      Offset(0, bottomY),
+      Offset(size.width, bottomY),
+      baselinePaint,
+    );
 
     final linePaint = Paint()
       ..color = lineColor
