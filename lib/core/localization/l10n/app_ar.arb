@@ -49,5 +49,18 @@
   "cancelSheetTitle": "هل تريد إلغاء إعداد الجهاز؟",
   "cancelSheetMessage": "لن يتم إقران جهازك. يمكنك إعداده لاحقًا من الصفحة الرئيسية.",
   "cancelSheetKeep": "متابعة الإعداد",
-  "cancelSheetEnd": "إنهاء الإعداد"
+  "cancelSheetEnd": "إنهاء الإعداد",
+    "scanSearching": "جارٍ البحث عن الأجهزة القريبة…",
+  "scanNoDevices": "لم يتم العثور على أي جهاز. اقترب أكثر ثم اضغط على البحث مرة أخرى.",
+  "scanPermissionTitle": "مطلوب الوصول إلى البلوتوث",
+  "scanPermissionMessage": "اسمح بالوصول إلى البلوتوث ليتمكن لومي من العثور على جهازك.",
+  "scanPermissionGrant": "السماح بالوصول",
+  "scanOpenSettings": "فتح الإعدادات",
+  "scanBluetoothOffTitle": "البلوتوث متوقف",
+  "scanBluetoothOffMessage": "شغّل البلوتوث للعثور على جهازك. سنعيد البحث تلقائيًا.",
+  "scanLocationOffTitle": "الموقع متوقف",
+  "scanLocationOffMessage": "يحتاج هاتفك إلى تشغيل الموقع للعثور على أجهزة البلوتوث القريبة. سنعيد البحث تلقائيًا.",
+  "scanUnsupportedMessage": "هذا الهاتف لا يدعم البلوتوث منخفض الطاقة الذي يحتاجه لومي للاتصال.",
+  "scanErrorTitle": "تعذّر البحث عن الأجهزة",
+  "scanErrorMessage": "حدث خطأ أثناء البحث. اضغط على البحث مرة أخرى للمحاولة."
 }

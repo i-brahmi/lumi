@@ -49,5 +49,18 @@
   "cancelSheetTitle": "Annuler la configuration de l'appareil ?",
   "cancelSheetMessage": "Votre appareil ne sera pas associé. Vous pourrez le configurer plus tard depuis l'accueil.",
   "cancelSheetKeep": "Continuer la configuration",
-  "cancelSheetEnd": "Terminer la configuration"
+  "cancelSheetEnd": "Terminer la configuration",
+    "scanSearching": "Recherche d'appareils à proximité…",
+  "scanNoDevices": "Aucun appareil trouvé. Rapprochez-vous et touchez Rechercher à nouveau.",
+  "scanPermissionTitle": "Accès Bluetooth requis",
+  "scanPermissionMessage": "Autorisez l'accès au Bluetooth pour que Lumi puisse trouver votre appareil.",
+  "scanPermissionGrant": "Autoriser l'accès",
+  "scanOpenSettings": "Ouvrir les réglages",
+  "scanBluetoothOffTitle": "Le Bluetooth est désactivé",
+  "scanBluetoothOffMessage": "Activez le Bluetooth pour trouver votre appareil. La recherche reprendra automatiquement.",
+  "scanLocationOffTitle": "La localisation est désactivée",
+  "scanLocationOffMessage": "Votre téléphone a besoin de la localisation pour trouver les appareils Bluetooth à proximité. La recherche reprendra automatiquement.",
+  "scanUnsupportedMessage": "Ce téléphone ne prend pas en charge le Bluetooth Low Energy, nécessaire à la connexion de Lumi.",
+  "scanErrorTitle": "Impossible de rechercher des appareils",
+  "scanErrorMessage": "Une erreur s'est produite pendant la recherche. Touchez Rechercher à nouveau pour réessayer."
 }

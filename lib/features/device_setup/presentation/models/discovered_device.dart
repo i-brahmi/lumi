@@ -1,8 +1,9 @@
 class DiscoveredDevice {
-  const DiscoveredDevice({required this.id, this.name});
+  const DiscoveredDevice({required this.id, this.name, this.rssi = 0});
 
   final String id;
-
-  /// Falls back to the localized default name when null.
   final String? name;
+
+  /// Signal strength in dBm (closer to 0 = stronger).
+  final int rssi;
 }

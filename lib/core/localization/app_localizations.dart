@@ -393,6 +393,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End setup'**
   String get cancelSheetEnd;
+
+  /// No description provided for @scanSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for nearby devices…'**
+  String get scanSearching;
+
+  /// No description provided for @scanNoDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found. Move closer and tap Search again.'**
+  String get scanNoDevices;
+
+  /// No description provided for @scanPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth access needed'**
+  String get scanPermissionTitle;
+
+  /// No description provided for @scanPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Bluetooth access so Lumi can find your device.'**
+  String get scanPermissionMessage;
+
+  /// No description provided for @scanPermissionGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get scanPermissionGrant;
+
+  /// No description provided for @scanOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get scanOpenSettings;
+
+  /// No description provided for @scanBluetoothOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off'**
+  String get scanBluetoothOffTitle;
+
+  /// No description provided for @scanBluetoothOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth to find your device. We\'ll search again automatically.'**
+  String get scanBluetoothOffMessage;
+
+  /// No description provided for @scanLocationOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off'**
+  String get scanLocationOffTitle;
+
+  /// No description provided for @scanLocationOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone needs location turned on to find nearby Bluetooth devices. We\'ll search again automatically.'**
+  String get scanLocationOffMessage;
+
+  /// No description provided for @scanUnsupportedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone doesn\'t support Bluetooth Low Energy, which Lumi needs to connect.'**
+  String get scanUnsupportedMessage;
+
+  /// No description provided for @scanErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t search for devices'**
+  String get scanErrorTitle;
+
+  /// No description provided for @scanErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while searching. Tap Search again to retry.'**
+  String get scanErrorMessage;
 }
 
 class _AppLocalizationsDelegate

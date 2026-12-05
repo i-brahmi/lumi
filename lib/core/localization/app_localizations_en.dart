@@ -164,4 +164,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelSheetEnd => 'End setup';
+
+  @override
+  String get scanSearching => 'Searching for nearby devices…';
+
+  @override
+  String get scanNoDevices =>
+      'No devices found. Move closer and tap Search again.';
+
+  @override
+  String get scanPermissionTitle => 'Bluetooth access needed';
+
+  @override
+  String get scanPermissionMessage =>
+      'Allow Bluetooth access so Lumi can find your device.';
+
+  @override
+  String get scanPermissionGrant => 'Allow access';
+
+  @override
+  String get scanOpenSettings => 'Open settings';
+
+  @override
+  String get scanBluetoothOffTitle => 'Bluetooth is off';
+
+  @override
+  String get scanBluetoothOffMessage =>
+      'Turn on Bluetooth to find your device. We\'ll search again automatically.';
+
+  @override
+  String get scanLocationOffTitle => 'Location is off';
+
+  @override
+  String get scanLocationOffMessage =>
+      'Your phone needs location turned on to find nearby Bluetooth devices. We\'ll search again automatically.';
+
+  @override
+  String get scanUnsupportedMessage =>
+      'This phone doesn\'t support Bluetooth Low Energy, which Lumi needs to connect.';
+
+  @override
+  String get scanErrorTitle => 'Couldn\'t search for devices';
+
+  @override
+  String get scanErrorMessage =>
+      'Something went wrong while searching. Tap Search again to retry.';
 }

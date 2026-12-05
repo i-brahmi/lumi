@@ -166,4 +166,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancelSheetEnd => 'Terminer la configuration';
+
+  @override
+  String get scanSearching => 'Recherche d\'appareils à proximité…';
+
+  @override
+  String get scanNoDevices =>
+      'Aucun appareil trouvé. Rapprochez-vous et touchez Rechercher à nouveau.';
+
+  @override
+  String get scanPermissionTitle => 'Accès Bluetooth requis';
+
+  @override
+  String get scanPermissionMessage =>
+      'Autorisez l\'accès au Bluetooth pour que Lumi puisse trouver votre appareil.';
+
+  @override
+  String get scanPermissionGrant => 'Autoriser l\'accès';
+
+  @override
+  String get scanOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get scanBluetoothOffTitle => 'Le Bluetooth est désactivé';
+
+  @override
+  String get scanBluetoothOffMessage =>
+      'Activez le Bluetooth pour trouver votre appareil. La recherche reprendra automatiquement.';
+
+  @override
+  String get scanLocationOffTitle => 'La localisation est désactivée';
+
+  @override
+  String get scanLocationOffMessage =>
+      'Votre téléphone a besoin de la localisation pour trouver les appareils Bluetooth à proximité. La recherche reprendra automatiquement.';
+
+  @override
+  String get scanUnsupportedMessage =>
+      'Ce téléphone ne prend pas en charge le Bluetooth Low Energy, nécessaire à la connexion de Lumi.';
+
+  @override
+  String get scanErrorTitle => 'Impossible de rechercher des appareils';
+
+  @override
+  String get scanErrorMessage =>
+      'Une erreur s\'est produite pendant la recherche. Touchez Rechercher à nouveau pour réessayer.';
 }

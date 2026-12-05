@@ -160,4 +160,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancelSheetEnd => 'إنهاء الإعداد';
+
+  @override
+  String get scanSearching => 'جارٍ البحث عن الأجهزة القريبة…';
+
+  @override
+  String get scanNoDevices =>
+      'لم يتم العثور على أي جهاز. اقترب أكثر ثم اضغط على البحث مرة أخرى.';
+
+  @override
+  String get scanPermissionTitle => 'مطلوب الوصول إلى البلوتوث';
+
+  @override
+  String get scanPermissionMessage =>
+      'اسمح بالوصول إلى البلوتوث ليتمكن لومي من العثور على جهازك.';
+
+  @override
+  String get scanPermissionGrant => 'السماح بالوصول';
+
+  @override
+  String get scanOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get scanBluetoothOffTitle => 'البلوتوث متوقف';
+
+  @override
+  String get scanBluetoothOffMessage =>
+      'شغّل البلوتوث للعثور على جهازك. سنعيد البحث تلقائيًا.';
+
+  @override
+  String get scanLocationOffTitle => 'الموقع متوقف';
+
+  @override
+  String get scanLocationOffMessage =>
+      'يحتاج هاتفك إلى تشغيل الموقع للعثور على أجهزة البلوتوث القريبة. سنعيد البحث تلقائيًا.';
+
+  @override
+  String get scanUnsupportedMessage =>
+      'هذا الهاتف لا يدعم البلوتوث منخفض الطاقة الذي يحتاجه لومي للاتصال.';
+
+  @override
+  String get scanErrorTitle => 'تعذّر البحث عن الأجهزة';
+
+  @override
+  String get scanErrorMessage =>
+      'حدث خطأ أثناء البحث. اضغط على البحث مرة أخرى للمحاولة.';
 }

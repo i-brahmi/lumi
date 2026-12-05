@@ -49,5 +49,18 @@
   "cancelSheetTitle": "Cancel device setup?",
   "cancelSheetMessage": "Your device won't be paired. You can set it up later from Home.",
   "cancelSheetKeep": "Keep setting up",
-  "cancelSheetEnd": "End setup"
+  "cancelSheetEnd": "End setup",
+    "scanSearching": "Searching for nearby devices…",
+  "scanNoDevices": "No devices found. Move closer and tap Search again.",
+  "scanPermissionTitle": "Bluetooth access needed",
+  "scanPermissionMessage": "Allow Bluetooth access so Lumi can find your device.",
+  "scanPermissionGrant": "Allow access",
+  "scanOpenSettings": "Open settings",
+  "scanBluetoothOffTitle": "Bluetooth is off",
+  "scanBluetoothOffMessage": "Turn on Bluetooth to find your device. We'll search again automatically.",
+  "scanLocationOffTitle": "Location is off",
+  "scanLocationOffMessage": "Your phone needs location turned on to find nearby Bluetooth devices. We'll search again automatically.",
+  "scanUnsupportedMessage": "This phone doesn't support Bluetooth Low Energy, which Lumi needs to connect.",
+  "scanErrorTitle": "Couldn't search for devices",
+  "scanErrorMessage": "Something went wrong while searching. Tap Search again to retry."
 }

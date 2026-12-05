@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lume/features/device_setup/cubit/device_scan_cubit.dart';
+import 'package:lume/features/device_setup/data/services/ble_device_service.dart';
 import 'package:lume/features/device_setup/presentation/models/discovered_device.dart';
 import 'package:lume/features/device_setup/screens/cancel_setup_sheet.dart';
-import 'package:lume/features/device_setup/screens/connecting_screen.dart';
+import 'package:lume/features/device_setup/screens/connecting_page.dart';
 import 'package:lume/features/device_setup/screens/connection_failed_screen.dart';
 import 'package:lume/features/device_setup/screens/device_ready_screen.dart';
 import 'package:lume/features/device_setup/screens/select_device_screen.dart';
@@ -14,6 +17,8 @@ import 'package:lume/features/onboarding/presentation/screens/splash_screen.dart
 import 'package:lume/features/onboarding/presentation/screens/statistics_screen.dart';
 import 'package:lume/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:lume/routes/app_routes.dart';
+
+import 'dart:async';
 
 class RouteGenerator {
   RouteGenerator._();
@@ -98,31 +103,41 @@ class RouteGenerator {
       case AppRoutes.deviceSelect:
         return _route(
           settings,
-          (context) => SelectDeviceScreen(
-            // TODO: replace with the scan results from your BLE cubit.
-            devices: [DiscoveredDevice(id: 'lumi-placeholder')],
-            onDeviceSelected: (device) => Navigator.pushNamed(
-              context,
-              AppRoutes.deviceConnecting,
-              arguments: device,
+          (context) => BlocProvider(
+            create: (context) =>
+                DeviceScanCubit(context.read<BleDeviceService>())..start(),
+            child: SelectDeviceScreen(
+              // Replacing the route closes the scan cubit, which stops scanning.
+              onDeviceSelected: (device) => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.deviceConnecting,
+                arguments: device,
+              ),
+              onCancel: () => _confirmCancelSetup(context),
             ),
-            onSearchAgain: () {
-              // TODO: context.read<DeviceScanCubit>().scan();
-            },
-            onCancel: () => _confirmCancelSetup(context),
           ),
         );
 
       case AppRoutes.deviceConnecting:
-        return _route(
-          settings,
-          // The selected device is in settings.arguments (DiscoveredDevice).
-          // When your connection cubit emits a result, navigate with
-          // Navigator.pushReplacementNamed(context, AppRoutes.deviceSuccess)
-          // or AppRoutes.deviceFailed.
-          (context) =>
-              ConnectingScreen(onCancel: () => _confirmCancelSetup(context)),
-        );
+        {
+          final device = settings.arguments as DiscoveredDevice;
+          return _route(
+            settings,
+            (context) => ConnectingPage(
+              device: device,
+              onConnected: () => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.deviceSuccess,
+              ),
+              onFailed: () => Navigator.pushReplacementNamed(
+                context,
+                AppRoutes.deviceFailed,
+                arguments: device,
+              ),
+              onCancel: () => _confirmCancelSetup(context),
+            ),
+          );
+        }
 
       case AppRoutes.deviceSuccess:
         return _route(
@@ -176,7 +191,10 @@ class RouteGenerator {
 
   static Future<void> _confirmCancelSetup(BuildContext context) async {
     final endSetup = await showCancelSetupSheet(context);
-    if (endSetup == true && context.mounted) _goHome(context);
+    if (endSetup != true || !context.mounted) return;
+
+    unawaited(context.read<BleDeviceService>().disconnect());
+    _goHome(context);
   }
 
   /// Tapping/dragging the wheel jumps to that feature's screen.

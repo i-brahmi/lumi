@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lume/features/device_setup/data/services/ble_device_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lume/providers.dart';
 import 'package:lume/services/local_storage_service.dart';
@@ -18,5 +20,11 @@ void main() async {
     ),
   );
 
-  runApp(Providers(storage: storage));
+  runApp(
+    RepositoryProvider<BleDeviceService>(
+      create: (_) => BleDeviceService(),
+      // dispose: (service) => service.dispose(),
+      child: Providers(storage: storage),
+    ),
+  );
 }

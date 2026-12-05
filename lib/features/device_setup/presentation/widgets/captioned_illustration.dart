@@ -5,7 +5,7 @@ class CaptionedIllustration extends StatelessWidget {
     super.key,
     required this.imageAsset,
     required this.caption,
-    this.imageHeight = 110,
+    this.imageHeight = 160,
   });
 
   final String imageAsset;
@@ -23,12 +23,13 @@ class CaptionedIllustration extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
+            height: imageHeight,
             color: scheme.surfaceContainerHighest,
-            padding: const EdgeInsets.all(12),
             child: Image.asset(
               imageAsset,
-              height: imageHeight,
-              fit: BoxFit.contain,
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
             ),
           ),
           Container(

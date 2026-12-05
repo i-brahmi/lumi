@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lume/core/localization/app_localizations.dart';
+import 'package:lume/features/device_setup/cubit/device_scan_cubit.dart';
+import 'package:lume/features/device_setup/cubit/device_scan_state.dart';
 import 'package:lume/features/device_setup/presentation/models/discovered_device.dart';
-import 'package:lume/features/device_setup/presentation/widgets/device_list_tile.dart';
+import 'package:lume/features/device_setup/presentation/widgets/device_scan_body.dart';
 import 'package:lume/features/device_setup/presentation/widgets/device_setup_app_bar.dart';
 import 'package:lume/features/device_setup/presentation/widgets/setup_buttons.dart';
 import 'package:lume/features/device_setup/presentation/widgets/setup_heading.dart';
 import 'package:lume/features/device_setup/presentation/widgets/setup_page_layout.dart';
 
+/// Must be built below a `BlocProvider<DeviceScanCubit>`.
 class SelectDeviceScreen extends StatelessWidget {
   const SelectDeviceScreen({
     super.key,
-    required this.devices,
     required this.onDeviceSelected,
-    required this.onSearchAgain,
     required this.onCancel,
   });
 
-  final List<DiscoveredDevice> devices;
   final ValueChanged<DiscoveredDevice> onDeviceSelected;
-  final VoidCallback onSearchAgain;
   final VoidCallback onCancel;
 
   @override
@@ -36,14 +36,12 @@ class SelectDeviceScreen extends StatelessWidget {
             subtitle: l10n.selectDeviceSubtitle,
           ),
           const SizedBox(height: 20),
-          for (final device in devices)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: DeviceListTile(
-                device: device,
-                onTap: () => onDeviceSelected(device),
-              ),
+          BlocBuilder<DeviceScanCubit, DeviceScanState>(
+            builder: (context, state) => DeviceScanBody(
+              state: state,
+              onDeviceSelected: onDeviceSelected,
             ),
+          ),
         ],
       ),
       actions: [
@@ -57,7 +55,7 @@ class SelectDeviceScreen extends StatelessWidget {
         const SizedBox(height: 12),
         SetupFilledButton(
           label: l10n.selectDeviceSearchAgain,
-          onPressed: onSearchAgain,
+          onPressed: context.read<DeviceScanCubit>().scan,
         ),
       ],
     );
