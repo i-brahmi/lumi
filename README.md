@@ -42,6 +42,7 @@ A Flutter companion application for the **Lumi** smart baby pacifier. Lumi guide
 - **State Management**: `flutter_bloc` (`^9.1.2`)
 - **Bluetooth Low Energy**: `flutter_reactive_ble` (`^5.6.0`)
 - **Permissions & Device Info**: `permission_handler` (`^13.0.2`), `device_info_plus` (`^13.3.0`)
+- **PDF Generation & Export**: `pdf` (`^3.13.1`), `printing` (`^5.15.1`), `path_provider` (`^2.1.6`)
 - **Persistence**: `shared_preferences` (`^2.5.6`)
 - **Localization**: `flutter_localizations` + `intl` (`^0.20.3`) via `flutter gen-l10n`
 
@@ -58,7 +59,7 @@ lib/
 ├── constants/
 │   ├── app_assets.dart               # Asset path constants (assets/images/*, assets/icons/*)
 │   ├── app_constants.dart            # Reserved for app-wide constants
-│   └── storage_keys.dart             # SharedPreferences keys (settings.themeMode, settings.languageCode)
+│   └── storage_keys.dart             # SharedPreferences keys (themeMode, languageCode, onboarding.completed)
 │
 ├── core/
 │   ├── localization/
@@ -108,13 +109,18 @@ lib/
         ├── cubit/
         │   ├── device_session_cubit.dart
         │   └── device_session_state.dart
-        └── presentation/screens/
-            ├── home_screen.dart              # Adaptive Home (setup card when disconnected, session dashboard when connected)
-            ├── home_latest_session_screen.dart
-            ├── detection_screen.dart         # Body signals (heart rate chart, temperature, breathing rhythm)
-            ├── analysis_screen.dart          # Feeding (sucking pattern waveform, salivary pH)
-            ├── statistics_screen.dart        # Sample results (markers + Run new sample)
-            └── advice_screen.dart            # Sample guidance & result interpretation
+        ├── data/services/
+        │   └── session_pdf_service.dart      # Builds & exports session PDF reports (logo, date/time, vitals, results)
+        └── presentation/
+            ├── screens/
+            │   ├── home_screen.dart          # Adaptive Home (setup card when disconnected, session dashboard when connected)
+            │   ├── home_latest_session_screen.dart
+            │   ├── detection_screen.dart     # Body signals (heart rate chart, temperature, breathing rhythm)
+            │   ├── analysis_screen.dart      # Feeding (sucking pattern waveform, salivary pH)
+            │   ├── statistics_screen.dart    # Sample results (markers + Download PDF + Run new sample)
+            │   └── advice_screen.dart        # Sample guidance & result interpretation
+            └── widgets/
+                └── download_session_pdf_button.dart
 ```
 
 ---

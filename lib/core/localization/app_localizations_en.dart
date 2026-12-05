@@ -509,4 +509,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disconnectDevice => 'Disconnect';
+
+  @override
+  String get downloadPdf => 'Download PDF report';
+
+  @override
+  String get downloadingPdf => 'Preparing PDF…';
+
+  @override
+  String pdfExportReady(String filename) {
+    return 'Session report ready: $filename';
+  }
+
+  @override
+  String get pdfExportFailed =>
+      'Couldn\'t generate the PDF report. Please try again.';
 }

@@ -39,6 +39,7 @@ import 'package:lume/features/home/presentation/screens/statistics_screen.dart';
 import 'package:lume/features/home/presentation/screens/advice_screen.dart';
 
 import 'package:lume/routes/app_routes.dart';
+import 'package:lume/services/local_storage_service.dart';
 
 class RouteGenerator {
   RouteGenerator._();
@@ -53,8 +54,14 @@ class RouteGenerator {
         return _route(
           settings,
           (context) => SplashScreen(
-            onFinished: () =>
-                Navigator.pushReplacementNamed(context, AppRoutes.welcome),
+            onFinished: () {
+              final completed =
+                  _storage(context)?.isOnboardingCompleted() ?? false;
+              Navigator.pushReplacementNamed(
+                context,
+                completed ? AppRoutes.home : AppRoutes.welcome,
+              );
+            },
           ),
         );
 
@@ -295,7 +302,23 @@ class RouteGenerator {
   // HOME NAVIGATION
   // --------------------------------------------------
 
+  static LocalStorageService? _storage(BuildContext context) {
+    try {
+      return context.read<LocalStorageService>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static void _markOnboardingCompleted(BuildContext context) {
+    final storage = _storage(context);
+    if (storage != null) {
+      unawaited(storage.setOnboardingCompleted(true));
+    }
+  }
+
   static void _goHome(BuildContext context) {
+    _markOnboardingCompleted(context);
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (_) => false);
   }
 
@@ -325,6 +348,7 @@ class RouteGenerator {
   // --------------------------------------------------
 
   static void _goToDeviceSetup(BuildContext context) {
+    _markOnboardingCompleted(context);
     Navigator.pushNamed(context, AppRoutes.deviceReady);
   }
 

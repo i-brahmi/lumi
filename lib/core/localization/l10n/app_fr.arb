@@ -182,5 +182,16 @@
     }
   },
   "justNow": "À l'instant",
-  "disconnectDevice": "Déconnecter"
+  "disconnectDevice": "Déconnecter",
+  "downloadPdf": "Télécharger le rapport PDF",
+  "downloadingPdf": "Préparation du PDF…",
+  "pdfExportReady": "Rapport prêt : {filename}",
+  "@pdfExportReady": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfExportFailed": "Impossible de générer le rapport PDF. Veuillez réessayer."
 }

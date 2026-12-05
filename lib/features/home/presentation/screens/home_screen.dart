@@ -8,6 +8,7 @@ import 'package:lume/core/theme/theme_cubit.dart';
 import 'package:lume/core/widgets/lumi_shared_widgets.dart';
 import 'package:lume/features/home/cubit/device_session_cubit.dart';
 import 'package:lume/features/home/cubit/device_session_state.dart';
+import 'package:lume/features/home/presentation/widgets/download_session_pdf_button.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -220,12 +221,15 @@ class HomeScreen extends StatelessWidget {
                 ),
                 progress: session.collectionProgress,
               )
-            else
+            else ...[
               _SessionSummaryCard(
                 onExplore: () => onOpenFeature(1),
                 onRunAgain: () =>
                     context.read<DeviceSessionCubit>().runNewSample(),
               ),
+              const SizedBox(height: 12),
+              DownloadSessionPdfButton(session: session),
+            ],
             const SizedBox(height: 20),
             Text(
               l10n.measurements,

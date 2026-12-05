@@ -1023,6 +1023,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disconnect'**
   String get disconnectDevice;
+
+  /// No description provided for @downloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF report'**
+  String get downloadPdf;
+
+  /// No description provided for @downloadingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing PDF…'**
+  String get downloadingPdf;
+
+  /// No description provided for @pdfExportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Session report ready: {filename}'**
+  String pdfExportReady(String filename);
+
+  /// No description provided for @pdfExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t generate the PDF report. Please try again.'**
+  String get pdfExportFailed;
 }
 
 class _AppLocalizationsDelegate

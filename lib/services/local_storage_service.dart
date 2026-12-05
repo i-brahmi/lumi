@@ -31,4 +31,13 @@ class LocalStorageService {
   String getLanguage() {
     return prefs.getString(StorageKeys.languageCode) ?? 'en';
   }
+
+  // Onboarding
+  Future<void> setOnboardingCompleted(bool completed) async {
+    await prefs.setBool(StorageKeys.onboardingCompleted, completed);
+  }
+
+  bool isOnboardingCompleted() {
+    return prefs.getBool(StorageKeys.onboardingCompleted) ?? false;
+  }
 }

@@ -182,5 +182,16 @@
     }
   },
   "justNow": "Just now",
-  "disconnectDevice": "Disconnect"
+  "disconnectDevice": "Disconnect",
+  "downloadPdf": "Download PDF report",
+  "downloadingPdf": "Preparing PDF…",
+  "pdfExportReady": "Session report ready: {filename}",
+  "@pdfExportReady": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfExportFailed": "Couldn't generate the PDF report. Please try again."
 }

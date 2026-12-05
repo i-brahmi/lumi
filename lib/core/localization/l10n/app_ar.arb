@@ -184,5 +184,16 @@
     }
   },
   "justNow": "الآن",
-  "disconnectDevice": "فصل الجهاز"
+  "disconnectDevice": "فصل الجهاز",
+  "downloadPdf": "تنزيل تقرير PDF",
+  "downloadingPdf": "جارٍ تجهيز ملف PDF…",
+  "pdfExportReady": "تقرير الجلسة جاهز: {filename}",
+  "@pdfExportReady": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfExportFailed": "تعذر إنشاء تقرير PDF. يرجى المحاولة مرة أخرى."
 }

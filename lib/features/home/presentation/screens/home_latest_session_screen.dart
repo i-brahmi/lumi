@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lume/core/localization/app_localizations.dart';
 import 'package:lume/core/widgets/lumi_shared_widgets.dart';
+import 'package:lume/features/home/cubit/device_session_cubit.dart';
+import 'package:lume/features/home/presentation/widgets/download_session_pdf_button.dart';
 
 class HomeSessionScreen extends StatelessWidget {
   const HomeSessionScreen({
@@ -42,6 +45,12 @@ class HomeSessionScreen extends StatelessWidget {
             time: sessionTime ?? l10n.defaultSessionTime,
             duration: sessionDuration ?? l10n.defaultSessionDuration,
             onExplore: () => onOpenMeasurement(0),
+          ),
+
+          const SizedBox(height: 12),
+
+          DownloadSessionPdfButton(
+            session: context.watch<DeviceSessionCubit>().state,
           ),
 
           const SizedBox(height: 20),

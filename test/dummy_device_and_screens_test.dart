@@ -7,10 +7,14 @@ import 'package:lume/core/theme/app_theme.dart';
 import 'package:lume/features/device_setup/data/services/ble_device_service.dart';
 import 'package:lume/features/home/cubit/device_session_cubit.dart';
 import 'package:lume/features/home/cubit/device_session_state.dart';
+import 'package:lume/features/home/data/services/session_pdf_service.dart';
 import 'package:lume/features/home/presentation/screens/advice_screen.dart';
 import 'package:lume/features/home/presentation/screens/analysis_screen.dart';
 import 'package:lume/features/home/presentation/screens/detection_screen.dart';
 import 'package:lume/features/home/presentation/screens/statistics_screen.dart';
+import 'package:lume/providers.dart';
+import 'package:lume/services/local_storage_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _wrapWithApp(DeviceSessionCubit cubit, Widget child) {
   return BlocProvider<DeviceSessionCubit>.value(
@@ -126,6 +130,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Not detected'), findsNWidgets(6));
+    expect(find.text('Download PDF report'), findsOneWidget);
 
     await tester.pumpWidget(
       _wrapWithApp(
@@ -140,5 +145,52 @@ void main() {
     expect(find.text('View sample results'), findsOneWidget);
 
     await cubit.close();
+  });
+
+  testWidgets('Splash routes to Welcome on first launch and Home afterward', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final storage = LocalStorageService(prefs);
+
+    expect(storage.isOnboardingCompleted(), isFalse);
+
+    await tester.pumpWidget(Providers(storage: storage));
+    await tester.pump(const Duration(milliseconds: 1900));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Get started'), findsOneWidget);
+
+    await storage.setOnboardingCompleted(true);
+    expect(storage.isOnboardingCompleted(), isTrue);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(Providers(storage: storage));
+    await tester.pump(const Duration(milliseconds: 1900));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connect device'), findsOneWidget);
+    expect(find.text('Get started'), findsNothing);
+  });
+
+  test('SessionPdfService builds valid PDF bytes for a session', () async {
+    const service = SessionPdfService();
+    final session = DeviceSessionState(
+      phase: SessionPhase.ready,
+      connectedDevice: BleDeviceService.dummyDevice,
+      sessionCount: 1,
+      lastSessionAt: DateTime(2026, 12, 5, 4, 15),
+      rsv: SampleMarkerStatus.notDetected,
+      influenza: SampleMarkerStatus.notDetected,
+      covid19: SampleMarkerStatus.notDetected,
+      strep: SampleMarkerStatus.notDetected,
+      crp: SampleMarkerStatus.notDetected,
+      cytokines: SampleMarkerStatus.notDetected,
+    );
+
+    final bytes = await service.buildSessionPdf(session);
+    expect(bytes.length, greaterThan(500));
+    expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
   });
 }

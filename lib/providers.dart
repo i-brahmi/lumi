@@ -22,15 +22,18 @@ class Providers extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<ThemeCubit>(create: (_) => ThemeCubit(storage)),
-        BlocProvider<LocaleCubit>(create: (_) => LocaleCubit(storage)),
-        BlocProvider<DeviceSessionCubit>(
-          create: (ctx) => DeviceSessionCubit(_resolveBleService(ctx)),
-        ),
-      ],
-      child: const MyApp(),
+    return RepositoryProvider<LocalStorageService>.value(
+      value: storage,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit(storage)),
+          BlocProvider<LocaleCubit>(create: (_) => LocaleCubit(storage)),
+          BlocProvider<DeviceSessionCubit>(
+            create: (ctx) => DeviceSessionCubit(_resolveBleService(ctx)),
+          ),
+        ],
+        child: const MyApp(),
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:lume/core/theme/app_colors.dart';
 import 'package:lume/core/widgets/lumi_shared_widgets.dart';
 import 'package:lume/features/home/cubit/device_session_cubit.dart';
 import 'package:lume/features/home/cubit/device_session_state.dart';
+import 'package:lume/features/home/presentation/widgets/download_session_pdf_button.dart';
 
 class StatisticsScreen extends StatelessWidget {
   const StatisticsScreen({
@@ -74,6 +75,8 @@ class StatisticsScreen extends StatelessWidget {
           ),
           if (session.hasResults) ...[
             const SizedBox(height: 16),
+            DownloadSessionPdfButton(session: session),
+            const SizedBox(height: 10),
             OutlinedButton.icon(
               onPressed: () =>
                   context.read<DeviceSessionCubit>().runNewSample(),

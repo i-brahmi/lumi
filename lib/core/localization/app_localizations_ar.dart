@@ -502,4 +502,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get disconnectDevice => 'فصل الجهاز';
+
+  @override
+  String get downloadPdf => 'تنزيل تقرير PDF';
+
+  @override
+  String get downloadingPdf => 'جارٍ تجهيز ملف PDF…';
+
+  @override
+  String pdfExportReady(String filename) {
+    return 'تقرير الجلسة جاهز: $filename';
+  }
+
+  @override
+  String get pdfExportFailed => 'تعذر إنشاء تقرير PDF. يرجى المحاولة مرة أخرى.';
 }

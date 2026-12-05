@@ -518,4 +518,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disconnectDevice => 'Déconnecter';
+
+  @override
+  String get downloadPdf => 'Télécharger le rapport PDF';
+
+  @override
+  String get downloadingPdf => 'Préparation du PDF…';
+
+  @override
+  String pdfExportReady(String filename) {
+    return 'Rapport prêt : $filename';
+  }
+
+  @override
+  String get pdfExportFailed =>
+      'Impossible de générer le rapport PDF. Veuillez réessayer.';
 }

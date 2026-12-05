@@ -92,6 +92,7 @@ class DeviceSessionCubit extends Cubit<DeviceSessionState> {
         phase: SessionPhase.ready,
         remainingSeconds: 0,
         sessionCount: nextSessionCount,
+        lastSessionAt: DateTime.now(),
         heartRateBpm: evenRun ? 124 : 128,
         heartRateSeries: evenRun
             ? const [116, 119, 121, 125, 123, 129, 124, 122, 126, 128, 125, 124, 124]

@@ -11,6 +11,7 @@ class DeviceSessionState {
     this.remainingSeconds = 0,
     this.totalCollectionSeconds = 5,
     this.sessionCount = 0,
+    this.lastSessionAt,
     this.heartRateBpm = 128,
     this.heartRateSeries = _defaultHeartRateSeries,
     this.heartRateTimes = _defaultHeartRateTimes,
@@ -53,6 +54,7 @@ class DeviceSessionState {
   final int remainingSeconds;
   final int totalCollectionSeconds;
   final int sessionCount;
+  final DateTime? lastSessionAt;
 
   final int heartRateBpm;
   final List<double> heartRateSeries;
@@ -101,6 +103,7 @@ class DeviceSessionState {
     int? remainingSeconds,
     int? totalCollectionSeconds,
     int? sessionCount,
+    DateTime? lastSessionAt,
     int? heartRateBpm,
     List<double>? heartRateSeries,
     List<String>? heartRateTimes,
@@ -122,6 +125,7 @@ class DeviceSessionState {
       totalCollectionSeconds:
           totalCollectionSeconds ?? this.totalCollectionSeconds,
       sessionCount: sessionCount ?? this.sessionCount,
+      lastSessionAt: lastSessionAt ?? this.lastSessionAt,
       heartRateBpm: heartRateBpm ?? this.heartRateBpm,
       heartRateSeries: heartRateSeries ?? this.heartRateSeries,
       heartRateTimes: heartRateTimes ?? this.heartRateTimes,
