@@ -211,4 +211,130 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scanErrorMessage =>
       'Une erreur s\'est produite pendant la recherche. Touchez Rechercher à nouveau pour réessayer.';
+
+  @override
+  String get deviceSetup => 'Configuration de l\'appareil';
+
+  @override
+  String get home => 'Accueil';
+
+  @override
+  String get homeSubtitle =>
+      'Configurez votre appareil Lumi pour commencer le suivi';
+
+  @override
+  String get homeSessionSubtitle => 'Aperçu de la dernière session de suivi';
+
+  @override
+  String get setUpLaterTitle => 'Configurer plus tard';
+
+  @override
+  String get setUpLaterDescription =>
+      'Aucun appareil n\'a été associé. Vous pourrez reprendre la configuration depuis l\'accueil lorsque vous serez prêt.';
+
+  @override
+  String get goToHome => 'Aller à l\'accueil';
+
+  @override
+  String get restartSetup => 'Recommencer la configuration';
+
+  @override
+  String get connectDevice => 'Connecter l\'appareil';
+
+  @override
+  String get connectDeviceDescription =>
+      'Connectez un appareil pour commencer.';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navDetection => 'Détection';
+
+  @override
+  String get navAnalysis => 'Analyse';
+
+  @override
+  String get navStatistics => 'Statistiques';
+
+  @override
+  String get navAdvice => 'Conseils';
+
+  @override
+  String get detectionSubtitle =>
+      'Consultez les signaux détectés par votre appareil Lumi.';
+
+  @override
+  String get noDetections => 'Aucune détection';
+
+  @override
+  String get noDetectionsDescription =>
+      'L\'activité détectée apparaîtra ici une fois votre appareil connecté.';
+
+  @override
+  String get analysisSubtitle =>
+      'Examinez de plus près l\'activité de votre bébé.';
+
+  @override
+  String get noAnalysis => 'Aucune analyse';
+
+  @override
+  String get noAnalysisDescription =>
+      'Aucune analyse n\'est disponible tant que votre appareil Lumi n\'enregistre pas d\'activité.';
+
+  @override
+  String get statisticsSubtitle =>
+      'Suivez l\'évolution de l\'activité de votre bébé.';
+
+  @override
+  String get noStatistics => 'Aucune statistique';
+
+  @override
+  String get noStatisticsDescription =>
+      'Les tendances apparaîtront ici après l\'enregistrement d\'activité par votre appareil.';
+
+  @override
+  String get adviceSubtitle =>
+      'Obtenez des conseils basés sur l\'activité de votre bébé.';
+
+  @override
+  String get noInsights => 'Aucune information disponible';
+
+  @override
+  String get noInsightsDescription =>
+      'Connectez votre appareil Lumi pour obtenir des conseils basés sur l\'activité enregistrée.';
+
+  @override
+  String get latestSession => 'Dernière session';
+
+  @override
+  String get defaultSessionTime => 'Aujourd\'hui · 03:16';
+
+  @override
+  String get defaultSessionDuration => '12 minutes enregistrées';
+
+  @override
+  String get exploreSession => 'Explorer la session';
+
+  @override
+  String get measurements => 'Mesures';
+
+  @override
+  String get bodySignals => 'Signaux corporels';
+
+  @override
+  String get bodySignalsDescription =>
+      'Température, fréquence cardiaque et respiration';
+
+  @override
+  String get feeding => 'Alimentation';
+
+  @override
+  String get feedingDescription => 'Suivre les séances d\'alimentation';
+
+  @override
+  String get sampleResults => 'Résultats des échantillons';
+
+  @override
+  String get sampleResultsDescription => 'Consulter les résultats des analyses';
 }

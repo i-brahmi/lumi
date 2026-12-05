@@ -1,30 +1,54 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:lume/features/device_setup/cubit/device_scan_cubit.dart';
 import 'package:lume/features/device_setup/data/services/ble_device_service.dart';
 import 'package:lume/features/device_setup/presentation/models/discovered_device.dart';
+import 'package:lume/features/device_setup/presentation/screens/device_setup_later_screen.dart';
+
 import 'package:lume/features/device_setup/screens/cancel_setup_sheet.dart';
 import 'package:lume/features/device_setup/screens/connecting_page.dart';
 import 'package:lume/features/device_setup/screens/connection_failed_screen.dart';
 import 'package:lume/features/device_setup/screens/device_ready_screen.dart';
 import 'package:lume/features/device_setup/screens/select_device_screen.dart';
 import 'package:lume/features/device_setup/screens/setup_success_screen.dart';
-import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
-import 'package:lume/features/onboarding/presentation/screens/advice_screen.dart';
-import 'package:lume/features/onboarding/presentation/screens/analysis_screen.dart';
-import 'package:lume/features/onboarding/presentation/screens/detection_screen.dart';
-import 'package:lume/features/onboarding/presentation/screens/splash_screen.dart';
-import 'package:lume/features/onboarding/presentation/screens/statistics_screen.dart';
-import 'package:lume/features/onboarding/presentation/screens/welcome_screen.dart';
-import 'package:lume/routes/app_routes.dart';
 
-import 'dart:async';
+// Device setup screens
+import 'package:lume/features/home/presentation/screens/home_latest_session_screen.dart';
+
+// Onboarding
+import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
+import 'package:lume/features/onboarding/presentation/screens/advice_screen.dart'
+    as onboarding;
+import 'package:lume/features/onboarding/presentation/screens/analysis_screen.dart'
+    as onboarding;
+import 'package:lume/features/onboarding/presentation/screens/detection_screen.dart'
+    as onboarding;
+import 'package:lume/features/onboarding/presentation/screens/splash_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/statistics_screen.dart'
+    as onboarding;
+import 'package:lume/features/onboarding/presentation/screens/welcome_screen.dart';
+
+// Main application screens
+import 'package:lume/features/home/presentation/screens/home_screen.dart';
+import 'package:lume/features/home/presentation/screens/detection_screen.dart';
+import 'package:lume/features/home/presentation/screens/analysis_screen.dart';
+import 'package:lume/features/home/presentation/screens/statistics_screen.dart';
+import 'package:lume/features/home/presentation/screens/advice_screen.dart';
+
+import 'package:lume/routes/app_routes.dart';
 
 class RouteGenerator {
   RouteGenerator._();
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      // --------------------------------------------------
+      // ONBOARDING
+      // --------------------------------------------------
+
       case AppRoutes.splash:
         return _route(
           settings,
@@ -46,7 +70,7 @@ class RouteGenerator {
       case AppRoutes.tourDetection:
         return _route(
           settings,
-          (context) => DetectionScreen(
+          (context) => onboarding.DetectionScreen(
             onFeatureSelected: (next) =>
                 _selectFeature(context, TourFeature.detection, next),
             onContinue: () =>
@@ -58,7 +82,7 @@ class RouteGenerator {
       case AppRoutes.tourAnalysis:
         return _route(
           settings,
-          (context) => AnalysisScreen(
+          (context) => onboarding.AnalysisScreen(
             onFeatureSelected: (next) =>
                 _selectFeature(context, TourFeature.analysis, next),
             onContinue: () =>
@@ -70,7 +94,7 @@ class RouteGenerator {
       case AppRoutes.tourStatistics:
         return _route(
           settings,
-          (context) => StatisticsScreen(
+          (context) => onboarding.StatisticsScreen(
             onFeatureSelected: (next) =>
                 _selectFeature(context, TourFeature.statistics, next),
             onContinue: () =>
@@ -82,7 +106,7 @@ class RouteGenerator {
       case AppRoutes.tourAdvice:
         return _route(
           settings,
-          (context) => AdviceScreen(
+          (context) => onboarding.AdviceScreen(
             onFeatureSelected: (next) =>
                 _selectFeature(context, TourFeature.advice, next),
             onFinish: () => _goToDeviceSetup(context),
@@ -90,13 +114,27 @@ class RouteGenerator {
           ),
         );
 
+      // --------------------------------------------------
+      // DEVICE SETUP
+      // --------------------------------------------------
+
       case AppRoutes.deviceReady:
         return _route(
           settings,
           (context) => DeviceReadyScreen(
             onConnect: () =>
                 Navigator.pushNamed(context, AppRoutes.deviceSelect),
-            onSetUpLater: () => _goHome(context),
+            onSetUpLater: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSetupLater),
+          ),
+        );
+
+      case AppRoutes.deviceSetupLater:
+        return _route(
+          settings,
+          (context) => SetUpLaterScreen(
+            onGoHome: () => _goHome(context),
+            onRestartSetup: () => _restartDeviceSetup(context),
           ),
         );
 
@@ -107,7 +145,7 @@ class RouteGenerator {
             create: (context) =>
                 DeviceScanCubit(context.read<BleDeviceService>())..start(),
             child: SelectDeviceScreen(
-              // Replacing the route closes the scan cubit, which stops scanning.
+              // Replacing this route closes the scan cubit.
               onDeviceSelected: (device) => Navigator.pushReplacementNamed(
                 context,
                 AppRoutes.deviceConnecting,
@@ -119,25 +157,24 @@ class RouteGenerator {
         );
 
       case AppRoutes.deviceConnecting:
-        {
-          final device = settings.arguments as DiscoveredDevice;
-          return _route(
-            settings,
-            (context) => ConnectingPage(
-              device: device,
-              onConnected: () => Navigator.pushReplacementNamed(
-                context,
-                AppRoutes.deviceSuccess,
-              ),
-              onFailed: () => Navigator.pushReplacementNamed(
-                context,
-                AppRoutes.deviceFailed,
-                arguments: device,
-              ),
-              onCancel: () => _confirmCancelSetup(context),
+        final device = settings.arguments as DiscoveredDevice;
+
+        return _route(
+          settings,
+          (context) => ConnectingPage(
+            device: device,
+            onConnected: () => Navigator.pushReplacementNamed(
+              context,
+              AppRoutes.deviceSuccess,
             ),
-          );
-        }
+            onFailed: () => Navigator.pushReplacementNamed(
+              context,
+              AppRoutes.deviceFailed,
+              arguments: device,
+            ),
+            onCancel: () => _confirmCancelSetup(context),
+          ),
+        );
 
       case AppRoutes.deviceSuccess:
         return _route(
@@ -160,11 +197,81 @@ class RouteGenerator {
           ),
         );
 
+      // --------------------------------------------------
+      // MAIN APPLICATION - HOME
+      // --------------------------------------------------
+
       case AppRoutes.home:
         return _route(
           settings,
-          (_) => const Scaffold(body: Center(child: Text('Home'))),
+          (context) => HomeScreen(
+            onNavigationTap: (index) => _goToHomeTab(context, index),
+            onConnectDevice: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+            onOpenFeature: (index) => _goToHomeTab(context, index),
+          ),
         );
+
+      case AppRoutes.homeSession:
+        return _route(
+          settings,
+          (context) => HomeSessionScreen(
+            onNavigationTap: (index) =>
+                _goToHomeTab(context, index, sessionHome: true),
+            onOpenMeasurement: (index) {
+              // Connect these callbacks when the measurement
+              // detail routes are implemented.
+            },
+          ),
+        );
+
+      // --------------------------------------------------
+      // MAIN APPLICATION - FEATURE TABS
+      // --------------------------------------------------
+
+      case AppRoutes.detection:
+        return _route(
+          settings,
+          (context) => DetectionScreen(
+            onNavigationTap: (index) => _goToHomeTab(context, index),
+            onConnectDevice: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+          ),
+        );
+
+      case AppRoutes.analysis:
+        return _route(
+          settings,
+          (context) => AnalysisScreen(
+            onNavigationTap: (index) => _goToHomeTab(context, index),
+            onConnectDevice: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+          ),
+        );
+
+      case AppRoutes.statistics:
+        return _route(
+          settings,
+          (context) => StatisticsScreen(
+            onNavigationTap: (index) => _goToHomeTab(context, index),
+            onConnectDevice: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+          ),
+        );
+
+      case AppRoutes.advice:
+        return _route(
+          settings,
+          (context) => AdviceScreen(
+            onNavigationTap: (index) => _goToHomeTab(context, index),
+            onConnectDevice: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+          ),
+        );
+
+      // --------------------------------------------------
+      // UNKNOWN ROUTE
+      // --------------------------------------------------
 
       default:
         return _route(
@@ -176,34 +283,83 @@ class RouteGenerator {
     }
   }
 
+  // --------------------------------------------------
+  // ROUTE HELPER
+  // --------------------------------------------------
+
   static MaterialPageRoute<dynamic> _route(
     RouteSettings settings,
     WidgetBuilder builder,
-  ) => MaterialPageRoute(settings: settings, builder: builder);
+  ) {
+    return MaterialPageRoute(settings: settings, builder: builder);
+  }
+
+  // --------------------------------------------------
+  // HOME NAVIGATION
+  // --------------------------------------------------
 
   static void _goHome(BuildContext context) {
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (_) => false);
   }
 
+  static void _goToHomeTab(
+    BuildContext context,
+    int index, {
+    bool sessionHome = false,
+  }) {
+    final route = switch (index) {
+      0 => sessionHome ? AppRoutes.homeSession : AppRoutes.home,
+      1 => AppRoutes.detection,
+      2 => AppRoutes.analysis,
+      3 => AppRoutes.statistics,
+      4 => AppRoutes.advice,
+      _ => AppRoutes.home,
+    };
+
+    if (ModalRoute.of(context)?.settings.name == route) {
+      return;
+    }
+
+    Navigator.pushReplacementNamed(context, route);
+  }
+
+  // --------------------------------------------------
+  // DEVICE SETUP NAVIGATION
+  // --------------------------------------------------
+
   static void _goToDeviceSetup(BuildContext context) {
     Navigator.pushNamed(context, AppRoutes.deviceReady);
   }
 
+  static void _restartDeviceSetup(BuildContext context) {
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      AppRoutes.deviceSelect,
+      (_) => false,
+    );
+  }
+
   static Future<void> _confirmCancelSetup(BuildContext context) async {
     final endSetup = await showCancelSetupSheet(context);
+
     if (endSetup != true || !context.mounted) return;
 
     unawaited(context.read<BleDeviceService>().disconnect());
+
     _goHome(context);
   }
 
-  /// Tapping/dragging the wheel jumps to that feature's screen.
+  // --------------------------------------------------
+  // ONBOARDING FEATURE WHEEL
+  // --------------------------------------------------
+
   static void _selectFeature(
     BuildContext context,
     TourFeature current,
     TourFeature next,
   ) {
     if (next == current) return;
+
     Navigator.pushReplacementNamed(context, _routeFor(next));
   }
 

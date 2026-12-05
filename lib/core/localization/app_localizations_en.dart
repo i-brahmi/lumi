@@ -209,4 +209,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanErrorMessage =>
       'Something went wrong while searching. Tap Search again to retry.';
+
+  @override
+  String get deviceSetup => 'Device setup';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get homeSubtitle => 'Set up your Lumi device to start monitoring';
+
+  @override
+  String get homeSessionSubtitle => 'A view of the latest pacifier session';
+
+  @override
+  String get setUpLaterTitle => 'Set up later';
+
+  @override
+  String get setUpLaterDescription =>
+      'No device was paired. You can resume setup from Home whenever you\'re ready.';
+
+  @override
+  String get goToHome => 'Go to Home';
+
+  @override
+  String get restartSetup => 'Restart setup';
+
+  @override
+  String get connectDevice => 'Connect device';
+
+  @override
+  String get connectDeviceDescription => 'Connect a device to get started.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navDetection => 'Detection';
+
+  @override
+  String get navAnalysis => 'Analysis';
+
+  @override
+  String get navStatistics => 'Statistics';
+
+  @override
+  String get navAdvice => 'Advice';
+
+  @override
+  String get detectionSubtitle =>
+      'Review the signals your Lumi device detects.';
+
+  @override
+  String get noDetections => 'No detections yet';
+
+  @override
+  String get noDetectionsDescription =>
+      'Detected activity will appear here once your device is connected.';
+
+  @override
+  String get analysisSubtitle => 'Take a closer look at your baby\'s activity.';
+
+  @override
+  String get noAnalysis => 'No analysis yet';
+
+  @override
+  String get noAnalysisDescription =>
+      'There\'s nothing to analyse until your Lumi device records activity.';
+
+  @override
+  String get statisticsSubtitle =>
+      'See changes in your baby\'s activity over time.';
+
+  @override
+  String get noStatistics => 'No statistics yet';
+
+  @override
+  String get noStatisticsDescription =>
+      'Your trends will appear here after your connected device has recorded activity.';
+
+  @override
+  String get adviceSubtitle => 'Get guidance based on your baby\'s activity.';
+
+  @override
+  String get noInsights => 'No device insights yet';
+
+  @override
+  String get noInsightsDescription =>
+      'Connect your Lumi device to get guidance based on recorded activity.';
+
+  @override
+  String get latestSession => 'Latest session';
+
+  @override
+  String get defaultSessionTime => 'Today · 3:16 AM';
+
+  @override
+  String get defaultSessionDuration => '12 minutes recorded';
+
+  @override
+  String get exploreSession => 'Explore session';
+
+  @override
+  String get measurements => 'Measurements';
+
+  @override
+  String get bodySignals => 'Body signals';
+
+  @override
+  String get bodySignalsDescription =>
+      'Temperature, heart rate and breathing patterns';
+
+  @override
+  String get feeding => 'Feeding';
+
+  @override
+  String get feedingDescription => 'Track feeding sessions';
+
+  @override
+  String get sampleResults => 'Sample results';
+
+  @override
+  String get sampleResultsDescription => 'View laboratory sample results';
 }

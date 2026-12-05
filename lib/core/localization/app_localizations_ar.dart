@@ -205,4 +205,124 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scanErrorMessage =>
       'حدث خطأ أثناء البحث. اضغط على البحث مرة أخرى للمحاولة.';
+
+  @override
+  String get deviceSetup => 'إعداد الجهاز';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get homeSubtitle => 'قم بإعداد جهاز Lumi لبدء المراقبة';
+
+  @override
+  String get homeSessionSubtitle => 'عرض أحدث جلسة للمراقبة';
+
+  @override
+  String get setUpLaterTitle => 'الإعداد لاحقًا';
+
+  @override
+  String get setUpLaterDescription =>
+      'لم يتم ربط أي جهاز. يمكنك استكمال الإعداد من الصفحة الرئيسية متى أردت.';
+
+  @override
+  String get goToHome => 'الذهاب إلى الرئيسية';
+
+  @override
+  String get restartSetup => 'إعادة بدء الإعداد';
+
+  @override
+  String get connectDevice => 'ربط الجهاز';
+
+  @override
+  String get connectDeviceDescription => 'قم بربط جهاز للبدء.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navDetection => 'الاكتشاف';
+
+  @override
+  String get navAnalysis => 'التحليل';
+
+  @override
+  String get navStatistics => 'الإحصائيات';
+
+  @override
+  String get navAdvice => 'النصائح';
+
+  @override
+  String get detectionSubtitle => 'راجع الإشارات التي يكتشفها جهاز Lumi.';
+
+  @override
+  String get noDetections => 'لا توجد اكتشافات بعد';
+
+  @override
+  String get noDetectionsDescription =>
+      'سيظهر النشاط المكتشف هنا بمجرد ربط جهازك.';
+
+  @override
+  String get analysisSubtitle => 'ألقِ نظرة أقرب على نشاط طفلك.';
+
+  @override
+  String get noAnalysis => 'لا يوجد تحليل بعد';
+
+  @override
+  String get noAnalysisDescription =>
+      'لا توجد بيانات للتحليل حتى يسجل جهاز Lumi النشاط.';
+
+  @override
+  String get statisticsSubtitle => 'تابع التغييرات في نشاط طفلك بمرور الوقت.';
+
+  @override
+  String get noStatistics => 'لا توجد إحصائيات بعد';
+
+  @override
+  String get noStatisticsDescription =>
+      'ستظهر الاتجاهات هنا بعد أن يسجل جهازك المتصل النشاط.';
+
+  @override
+  String get adviceSubtitle => 'احصل على إرشادات بناءً على نشاط طفلك.';
+
+  @override
+  String get noInsights => 'لا توجد معلومات بعد';
+
+  @override
+  String get noInsightsDescription =>
+      'اربط جهاز Lumi للحصول على إرشادات بناءً على النشاط المسجل.';
+
+  @override
+  String get latestSession => 'أحدث جلسة';
+
+  @override
+  String get defaultSessionTime => 'اليوم · 03:16 صباحًا';
+
+  @override
+  String get defaultSessionDuration => 'تم تسجيل 12 دقيقة';
+
+  @override
+  String get exploreSession => 'استكشف الجلسة';
+
+  @override
+  String get measurements => 'القياسات';
+
+  @override
+  String get bodySignals => 'إشارات الجسم';
+
+  @override
+  String get bodySignalsDescription =>
+      'درجة الحرارة ومعدل ضربات القلب وأنماط التنفس';
+
+  @override
+  String get feeding => 'التغذية';
+
+  @override
+  String get feedingDescription => 'تتبع جلسات التغذية';
+
+  @override
+  String get sampleResults => 'نتائج العينات';
+
+  @override
+  String get sampleResultsDescription => 'عرض نتائج التحاليل المخبرية';
 }

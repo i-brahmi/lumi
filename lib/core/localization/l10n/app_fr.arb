@@ -62,5 +62,52 @@
   "scanLocationOffMessage": "Votre téléphone a besoin de la localisation pour trouver les appareils Bluetooth à proximité. La recherche reprendra automatiquement.",
   "scanUnsupportedMessage": "Ce téléphone ne prend pas en charge le Bluetooth Low Energy, nécessaire à la connexion de Lumi.",
   "scanErrorTitle": "Impossible de rechercher des appareils",
-  "scanErrorMessage": "Une erreur s'est produite pendant la recherche. Touchez Rechercher à nouveau pour réessayer."
+  "scanErrorMessage": "Une erreur s'est produite pendant la recherche. Touchez Rechercher à nouveau pour réessayer.",
+    "deviceSetup": "Configuration de l'appareil",
+  "home": "Accueil",
+  "homeSubtitle": "Configurez votre appareil Lumi pour commencer le suivi",
+  "homeSessionSubtitle": "Aperçu de la dernière session de suivi",
+
+  "setUpLaterTitle": "Configurer plus tard",
+  "setUpLaterDescription": "Aucun appareil n'a été associé. Vous pourrez reprendre la configuration depuis l'accueil lorsque vous serez prêt.",
+  "goToHome": "Aller à l'accueil",
+  "restartSetup": "Recommencer la configuration",
+
+  "connectDevice": "Connecter l'appareil",
+  "connectDeviceDescription": "Connectez un appareil pour commencer.",
+
+  "navHome": "Accueil",
+  "navDetection": "Détection",
+  "navAnalysis": "Analyse",
+  "navStatistics": "Statistiques",
+  "navAdvice": "Conseils",
+
+  "detectionSubtitle": "Consultez les signaux détectés par votre appareil Lumi.",
+  "noDetections": "Aucune détection",
+  "noDetectionsDescription": "L'activité détectée apparaîtra ici une fois votre appareil connecté.",
+
+  "analysisSubtitle": "Examinez de plus près l'activité de votre bébé.",
+  "noAnalysis": "Aucune analyse",
+  "noAnalysisDescription": "Aucune analyse n'est disponible tant que votre appareil Lumi n'enregistre pas d'activité.",
+
+  "statisticsSubtitle": "Suivez l'évolution de l'activité de votre bébé.",
+  "noStatistics": "Aucune statistique",
+  "noStatisticsDescription": "Les tendances apparaîtront ici après l'enregistrement d'activité par votre appareil.",
+
+  "adviceSubtitle": "Obtenez des conseils basés sur l'activité de votre bébé.",
+  "noInsights": "Aucune information disponible",
+  "noInsightsDescription": "Connectez votre appareil Lumi pour obtenir des conseils basés sur l'activité enregistrée.",
+
+  "latestSession": "Dernière session",
+  "defaultSessionTime": "Aujourd'hui · 03:16",
+  "defaultSessionDuration": "12 minutes enregistrées",
+  "exploreSession": "Explorer la session",
+
+  "measurements": "Mesures",
+  "bodySignals": "Signaux corporels",
+  "bodySignalsDescription": "Température, fréquence cardiaque et respiration",
+  "feeding": "Alimentation",
+  "feedingDescription": "Suivre les séances d'alimentation",
+  "sampleResults": "Résultats des échantillons",
+  "sampleResultsDescription": "Consulter les résultats des analyses"
 }

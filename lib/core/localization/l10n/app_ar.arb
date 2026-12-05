@@ -62,5 +62,55 @@
   "scanLocationOffMessage": "يحتاج هاتفك إلى تشغيل الموقع للعثور على أجهزة البلوتوث القريبة. سنعيد البحث تلقائيًا.",
   "scanUnsupportedMessage": "هذا الهاتف لا يدعم البلوتوث منخفض الطاقة الذي يحتاجه لومي للاتصال.",
   "scanErrorTitle": "تعذّر البحث عن الأجهزة",
-  "scanErrorMessage": "حدث خطأ أثناء البحث. اضغط على البحث مرة أخرى للمحاولة."
+  "scanErrorMessage": "حدث خطأ أثناء البحث. اضغط على البحث مرة أخرى للمحاولة.",
+
+
+  "deviceSetup": "إعداد الجهاز",
+  "home": "الرئيسية",
+  "homeSubtitle": "قم بإعداد جهاز Lumi لبدء المراقبة",
+  "homeSessionSubtitle": "عرض أحدث جلسة للمراقبة",
+
+  "setUpLaterTitle": "الإعداد لاحقًا",
+  "setUpLaterDescription": "لم يتم ربط أي جهاز. يمكنك استكمال الإعداد من الصفحة الرئيسية متى أردت.",
+  "goToHome": "الذهاب إلى الرئيسية",
+  "restartSetup": "إعادة بدء الإعداد",
+
+  "connectDevice": "ربط الجهاز",
+  "connectDeviceDescription": "قم بربط جهاز للبدء.",
+
+  "navHome": "الرئيسية",
+  "navDetection": "الاكتشاف",
+  "navAnalysis": "التحليل",
+  "navStatistics": "الإحصائيات",
+  "navAdvice": "النصائح",
+
+  "detectionSubtitle": "راجع الإشارات التي يكتشفها جهاز Lumi.",
+  "noDetections": "لا توجد اكتشافات بعد",
+  "noDetectionsDescription": "سيظهر النشاط المكتشف هنا بمجرد ربط جهازك.",
+
+  "analysisSubtitle": "ألقِ نظرة أقرب على نشاط طفلك.",
+  "noAnalysis": "لا يوجد تحليل بعد",
+  "noAnalysisDescription": "لا توجد بيانات للتحليل حتى يسجل جهاز Lumi النشاط.",
+
+  "statisticsSubtitle": "تابع التغييرات في نشاط طفلك بمرور الوقت.",
+  "noStatistics": "لا توجد إحصائيات بعد",
+  "noStatisticsDescription": "ستظهر الاتجاهات هنا بعد أن يسجل جهازك المتصل النشاط.",
+
+  "adviceSubtitle": "احصل على إرشادات بناءً على نشاط طفلك.",
+  "noInsights": "لا توجد معلومات بعد",
+  "noInsightsDescription": "اربط جهاز Lumi للحصول على إرشادات بناءً على النشاط المسجل.",
+
+  "latestSession": "أحدث جلسة",
+  "defaultSessionTime": "اليوم · 03:16 صباحًا",
+  "defaultSessionDuration": "تم تسجيل 12 دقيقة",
+  "exploreSession": "استكشف الجلسة",
+
+  "measurements": "القياسات",
+  "bodySignals": "إشارات الجسم",
+  "bodySignalsDescription": "درجة الحرارة ومعدل ضربات القلب وأنماط التنفس",
+  "feeding": "التغذية",
+  "feedingDescription": "تتبع جلسات التغذية",
+  "sampleResults": "نتائج العينات",
+  "sampleResultsDescription": "عرض نتائج التحاليل المخبرية"
+
 }

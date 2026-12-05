@@ -471,6 +471,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong while searching. Tap Search again to retry.'**
   String get scanErrorMessage;
+
+  /// No description provided for @deviceSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Device setup'**
+  String get deviceSetup;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your Lumi device to start monitoring'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeSessionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A view of the latest pacifier session'**
+  String get homeSessionSubtitle;
+
+  /// No description provided for @setUpLaterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up later'**
+  String get setUpLaterTitle;
+
+  /// No description provided for @setUpLaterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No device was paired. You can resume setup from Home whenever you\'re ready.'**
+  String get setUpLaterDescription;
+
+  /// No description provided for @goToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get goToHome;
+
+  /// No description provided for @restartSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart setup'**
+  String get restartSetup;
+
+  /// No description provided for @connectDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect device'**
+  String get connectDevice;
+
+  /// No description provided for @connectDeviceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a device to get started.'**
+  String get connectDeviceDescription;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navDetection.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection'**
+  String get navDetection;
+
+  /// No description provided for @navAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get navAnalysis;
+
+  /// No description provided for @navStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get navStatistics;
+
+  /// No description provided for @navAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get navAdvice;
+
+  /// No description provided for @detectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the signals your Lumi device detects.'**
+  String get detectionSubtitle;
+
+  /// No description provided for @noDetections.
+  ///
+  /// In en, this message translates to:
+  /// **'No detections yet'**
+  String get noDetections;
+
+  /// No description provided for @noDetectionsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected activity will appear here once your device is connected.'**
+  String get noDetectionsDescription;
+
+  /// No description provided for @analysisSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a closer look at your baby\'s activity.'**
+  String get analysisSubtitle;
+
+  /// No description provided for @noAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'No analysis yet'**
+  String get noAnalysis;
+
+  /// No description provided for @noAnalysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s nothing to analyse until your Lumi device records activity.'**
+  String get noAnalysisDescription;
+
+  /// No description provided for @statisticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See changes in your baby\'s activity over time.'**
+  String get statisticsSubtitle;
+
+  /// No description provided for @noStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'No statistics yet'**
+  String get noStatistics;
+
+  /// No description provided for @noStatisticsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trends will appear here after your connected device has recorded activity.'**
+  String get noStatisticsDescription;
+
+  /// No description provided for @adviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get guidance based on your baby\'s activity.'**
+  String get adviceSubtitle;
+
+  /// No description provided for @noInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'No device insights yet'**
+  String get noInsights;
+
+  /// No description provided for @noInsightsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Lumi device to get guidance based on recorded activity.'**
+  String get noInsightsDescription;
+
+  /// No description provided for @latestSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest session'**
+  String get latestSession;
+
+  /// No description provided for @defaultSessionTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · 3:16 AM'**
+  String get defaultSessionTime;
+
+  /// No description provided for @defaultSessionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'12 minutes recorded'**
+  String get defaultSessionDuration;
+
+  /// No description provided for @exploreSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore session'**
+  String get exploreSession;
+
+  /// No description provided for @measurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get measurements;
+
+  /// No description provided for @bodySignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Body signals'**
+  String get bodySignals;
+
+  /// No description provided for @bodySignalsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature, heart rate and breathing patterns'**
+  String get bodySignalsDescription;
+
+  /// No description provided for @feeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get feeding;
+
+  /// No description provided for @feedingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track feeding sessions'**
+  String get feedingDescription;
+
+  /// No description provided for @sampleResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample results'**
+  String get sampleResults;
+
+  /// No description provided for @sampleResultsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'View laboratory sample results'**
+  String get sampleResultsDescription;
 }
 
 class _AppLocalizationsDelegate
