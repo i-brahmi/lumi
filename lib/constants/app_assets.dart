@@ -1,4 +1,18 @@
-const String defaultProfileImage =
-    'https://i.pinimg.com/236x/08/35/0c/08350cafa4fabb8a6a1be2d9f18f2d88.jpg';
+abstract final class Assets {
+  static const String _images = 'assets/images';
+  static const String _icons = 'assets/icons';
 
-const String logo = 'assets/logo.png';
+  // Branding
+  static const String appIcon = '$_images/app_icon.png';
+  static const String logoMark = '$_images/logo_mark.png';
+
+  // Illustrations
+  static const String sleepingBaby = '$_images/sleeping_baby.png';
+  static const String pacifier = '$_images/pacifier.png';
+
+  // Feature icons (single-color, tinted from the theme)
+  static const String iconDetection = '$_icons/detection.png';
+  static const String iconAnalysis = '$_icons/analysis.png';
+  static const String iconStatistics = '$_icons/statistics.png';
+  static const String iconAdvice = '$_icons/advice.png';
+}

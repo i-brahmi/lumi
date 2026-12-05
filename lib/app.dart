@@ -20,28 +20,20 @@ class MyApp extends StatelessWidget {
       builder: (context, themeMode) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-
-          supportedLocales: const [Locale('ar'), Locale('fr')],
+          supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-
           locale: locale,
-
-          title: 'Fixa',
-
+          title: 'Lume',
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: themeMode,
-
           initialRoute: AppRoutes.splash,
-
           onGenerateRoute: RouteGenerator.generateRoute,
-
-          // Forces SafeArea & SystemOverlayStyle globally across all routes
           builder: (context, child) {
             final isDark = Theme.of(context).brightness == Brightness.dark;
 

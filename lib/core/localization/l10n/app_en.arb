@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appName": "LUMI",
+  "launchTagline": "Your baby's well-being companion",
+  "welcomeTitle": "Your companion to your baby's well-being",
+  "welcomeSubtitle": "Easily monitor their health and watch them grow happily.",
+  "welcomeCaption": "A little more peace of mind.",
+  "welcomeGetStarted": "Get started",
+  "tourAppBarTitle": "Getting started",
+  "tourTitle": "Discover our features",
+  "tourHint": "Drag the wheel or tap a feature.",
+  "featureDetectionTitle": "Detection",
+  "featureDetectionDescription": "See the signals Lumi captures while your baby uses the pacifier.",
+  "featureAnalysisTitle": "Analysis",
+  "featureAnalysisDescription": "Review recorded activity in one place.",
+  "featureStatisticsTitle": "Statistics",
+  "featureStatisticsDescription": "Follow changes in your baby's activity over time.",
+  "featureAdviceTitle": "Advice",
+  "featureAdviceDescription": "Find context for what you see in Lumi.",
+  "tourContinue": "Continue",
+  "tourSkip": "Skip tour",
+  "tourFinish": "Finish tour"
+}
