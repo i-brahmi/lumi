@@ -9,6 +9,8 @@ abstract final class Assets {
   // Illustrations
   static const String sleepingBaby = '$_images/sleeping_baby.png';
   static const String pacifier = '$_images/pacifier.png';
+  static const String babyWithPacifier = '$_images/baby_with_pacifier.png';
+  static const String deviceIcon = '$_icons/device.png';
 
   // Feature icons (single-color, tinted from the theme)
   static const String iconDetection = '$_icons/detection.png';

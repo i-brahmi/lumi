@@ -70,4 +70,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourFinish => 'إنهاء الجولة';
+
+  @override
+  String get deviceSetupTitle => 'إعداد الجهاز';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get readyTitle => 'أنت جاهز لاستخدام التطبيق';
+
+  @override
+  String get readySubtitle => 'اربط جهاز لومي للبدء.';
+
+  @override
+  String get readyIllustrationCaption => 'تعرّف على لهاية لومي.';
+
+  @override
+  String get readyConnectDevice => 'الاتصال بالجهاز';
+
+  @override
+  String get readySetUpLater => 'الإعداد لاحقًا';
+
+  @override
+  String get selectDeviceTitle => 'اختر جهازك';
+
+  @override
+  String get selectDeviceSubtitle =>
+      'تأكد من أن جهاز لومي قيد التشغيل وقريب منك.';
+
+  @override
+  String get deviceDefaultName => 'جهاز لومي';
+
+  @override
+  String get deviceAvailableToConnect => 'متاح للاتصال';
+
+  @override
+  String get selectDeviceHint => 'لا ترى جهازك؟ تأكد من تشغيل البلوتوث.';
+
+  @override
+  String get selectDeviceSearchAgain => 'البحث مرة أخرى';
+
+  @override
+  String get connectingTitle => 'جارٍ الاتصال';
+
+  @override
+  String get connectingSubtitle => 'أبقِ جهاز لومي قريبًا من هاتفك.';
+
+  @override
+  String get connectingPairingTitle => 'جارٍ الإقران مع لومي';
+
+  @override
+  String get connectingPairingHint => 'قد يستغرق هذا بعض الوقت.';
+
+  @override
+  String get connectingCancelSetup => 'إلغاء الإعداد';
+
+  @override
+  String get successTitle => 'تم الإعداد بنجاح!';
+
+  @override
+  String get successSubtitle => 'تم ربط جهاز لومي.';
+
+  @override
+  String get successOpenLumi => 'افتح لومي';
+
+  @override
+  String get failedTitle => 'فشل الاتصال';
+
+  @override
+  String get failedSubtitle =>
+      'تأكد من تشغيل البلوتوث وجهاز لومي وأنه قريب منك، ثم حاول مرة أخرى.';
+
+  @override
+  String get failedTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get failedChooseDifferent => 'اختر جهازًا آخر';
+
+  @override
+  String get cancelSheetTitle => 'هل تريد إلغاء إعداد الجهاز؟';
+
+  @override
+  String get cancelSheetMessage =>
+      'لن يتم إقران جهازك. يمكنك إعداده لاحقًا من الصفحة الرئيسية.';
+
+  @override
+  String get cancelSheetKeep => 'متابعة الإعداد';
+
+  @override
+  String get cancelSheetEnd => 'إنهاء الإعداد';
 }

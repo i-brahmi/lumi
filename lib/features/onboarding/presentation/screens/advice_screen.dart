@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lume/screens/onboarding/presentation/models/tour_feature.dart';
-import 'package:lume/screens/onboarding/widgets/feature_tour_layout.dart';
+import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
+import 'package:lume/features/onboarding/widgets/feature_tour_layout.dart';
 
 class AdviceScreen extends StatelessWidget {
   const AdviceScreen({

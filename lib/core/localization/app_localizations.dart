@@ -219,6 +219,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish tour'**
   String get tourFinish;
+
+  /// No description provided for @deviceSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device setup'**
+  String get deviceSetupTitle;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @readyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready to use the app'**
+  String get readyTitle;
+
+  /// No description provided for @readySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Lumi device to get started.'**
+  String get readySubtitle;
+
+  /// No description provided for @readyIllustrationCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your Lumi pacifier.'**
+  String get readyIllustrationCaption;
+
+  /// No description provided for @readyConnectDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to device'**
+  String get readyConnectDevice;
+
+  /// No description provided for @readySetUpLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up later'**
+  String get readySetUpLater;
+
+  /// No description provided for @selectDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your device'**
+  String get selectDeviceTitle;
+
+  /// No description provided for @selectDeviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your Lumi device is on and nearby.'**
+  String get selectDeviceSubtitle;
+
+  /// No description provided for @deviceDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumi device'**
+  String get deviceDefaultName;
+
+  /// No description provided for @deviceAvailableToConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to connect'**
+  String get deviceAvailableToConnect;
+
+  /// No description provided for @selectDeviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see your device? Check that Bluetooth is on.'**
+  String get selectDeviceHint;
+
+  /// No description provided for @selectDeviceSearchAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get selectDeviceSearchAgain;
+
+  /// No description provided for @connectingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get connectingTitle;
+
+  /// No description provided for @connectingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your Lumi device close to your phone.'**
+  String get connectingSubtitle;
+
+  /// No description provided for @connectingPairingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing with Lumi'**
+  String get connectingPairingTitle;
+
+  /// No description provided for @connectingPairingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This may take a moment.'**
+  String get connectingPairingHint;
+
+  /// No description provided for @connectingCancelSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel setup'**
+  String get connectingCancelSetup;
+
+  /// No description provided for @successTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set up!'**
+  String get successTitle;
+
+  /// No description provided for @successSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Lumi device is connected.'**
+  String get successSubtitle;
+
+  /// No description provided for @successOpenLumi.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Lumi'**
+  String get successOpenLumi;
+
+  /// No description provided for @failedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get failedTitle;
+
+  /// No description provided for @failedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that Bluetooth is on and your Lumi device is powered on and nearby, then try again.'**
+  String get failedSubtitle;
+
+  /// No description provided for @failedTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get failedTryAgain;
+
+  /// No description provided for @failedChooseDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different device'**
+  String get failedChooseDifferent;
+
+  /// No description provided for @cancelSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel device setup?'**
+  String get cancelSheetTitle;
+
+  /// No description provided for @cancelSheetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device won\'t be paired. You can set it up later from Home.'**
+  String get cancelSheetMessage;
+
+  /// No description provided for @cancelSheetKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep setting up'**
+  String get cancelSheetKeep;
+
+  /// No description provided for @cancelSheetEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End setup'**
+  String get cancelSheetEnd;
 }
 
 class _AppLocalizationsDelegate

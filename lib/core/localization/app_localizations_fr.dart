@@ -74,4 +74,96 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tourFinish => 'Terminer la visite';
+
+  @override
+  String get deviceSetupTitle => 'Configuration de l\'appareil';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get readyTitle => 'Vous êtes prêt à utiliser l\'application';
+
+  @override
+  String get readySubtitle => 'Connectez votre appareil Lumi pour commencer.';
+
+  @override
+  String get readyIllustrationCaption => 'Découvrez votre sucette Lumi.';
+
+  @override
+  String get readyConnectDevice => 'Connecter l\'appareil';
+
+  @override
+  String get readySetUpLater => 'Configurer plus tard';
+
+  @override
+  String get selectDeviceTitle => 'Sélectionnez votre appareil';
+
+  @override
+  String get selectDeviceSubtitle =>
+      'Assurez-vous que votre appareil Lumi est allumé et à proximité.';
+
+  @override
+  String get deviceDefaultName => 'Appareil Lumi';
+
+  @override
+  String get deviceAvailableToConnect => 'Disponible pour la connexion';
+
+  @override
+  String get selectDeviceHint =>
+      'Vous ne voyez pas votre appareil ? Vérifiez que le Bluetooth est activé.';
+
+  @override
+  String get selectDeviceSearchAgain => 'Rechercher à nouveau';
+
+  @override
+  String get connectingTitle => 'Connexion en cours';
+
+  @override
+  String get connectingSubtitle =>
+      'Gardez votre appareil Lumi près de votre téléphone.';
+
+  @override
+  String get connectingPairingTitle => 'Association avec Lumi';
+
+  @override
+  String get connectingPairingHint => 'Cela peut prendre un instant.';
+
+  @override
+  String get connectingCancelSetup => 'Annuler la configuration';
+
+  @override
+  String get successTitle => 'Tout est prêt !';
+
+  @override
+  String get successSubtitle => 'Votre appareil Lumi est connecté.';
+
+  @override
+  String get successOpenLumi => 'Ouvrir Lumi';
+
+  @override
+  String get failedTitle => 'Échec de la connexion';
+
+  @override
+  String get failedSubtitle =>
+      'Vérifiez que le Bluetooth est activé et que votre appareil Lumi est allumé et à proximité, puis réessayez.';
+
+  @override
+  String get failedTryAgain => 'Réessayer';
+
+  @override
+  String get failedChooseDifferent => 'Choisir un autre appareil';
+
+  @override
+  String get cancelSheetTitle => 'Annuler la configuration de l\'appareil ?';
+
+  @override
+  String get cancelSheetMessage =>
+      'Votre appareil ne sera pas associé. Vous pourrez le configurer plus tard depuis l\'accueil.';
+
+  @override
+  String get cancelSheetKeep => 'Continuer la configuration';
+
+  @override
+  String get cancelSheetEnd => 'Terminer la configuration';
 }

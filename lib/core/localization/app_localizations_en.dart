@@ -73,4 +73,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourFinish => 'Finish tour';
+
+  @override
+  String get deviceSetupTitle => 'Device setup';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get readyTitle => 'You\'re ready to use the app';
+
+  @override
+  String get readySubtitle => 'Connect your Lumi device to get started.';
+
+  @override
+  String get readyIllustrationCaption => 'Meet your Lumi pacifier.';
+
+  @override
+  String get readyConnectDevice => 'Connect to device';
+
+  @override
+  String get readySetUpLater => 'Set up later';
+
+  @override
+  String get selectDeviceTitle => 'Select your device';
+
+  @override
+  String get selectDeviceSubtitle =>
+      'Make sure your Lumi device is on and nearby.';
+
+  @override
+  String get deviceDefaultName => 'Lumi device';
+
+  @override
+  String get deviceAvailableToConnect => 'Available to connect';
+
+  @override
+  String get selectDeviceHint =>
+      'Don\'t see your device? Check that Bluetooth is on.';
+
+  @override
+  String get selectDeviceSearchAgain => 'Search again';
+
+  @override
+  String get connectingTitle => 'Connecting';
+
+  @override
+  String get connectingSubtitle => 'Keep your Lumi device close to your phone.';
+
+  @override
+  String get connectingPairingTitle => 'Pairing with Lumi';
+
+  @override
+  String get connectingPairingHint => 'This may take a moment.';
+
+  @override
+  String get connectingCancelSetup => 'Cancel setup';
+
+  @override
+  String get successTitle => 'You\'re all set up!';
+
+  @override
+  String get successSubtitle => 'Your Lumi device is connected.';
+
+  @override
+  String get successOpenLumi => 'Open Lumi';
+
+  @override
+  String get failedTitle => 'Connection failed';
+
+  @override
+  String get failedSubtitle =>
+      'Check that Bluetooth is on and your Lumi device is powered on and nearby, then try again.';
+
+  @override
+  String get failedTryAgain => 'Try again';
+
+  @override
+  String get failedChooseDifferent => 'Choose a different device';
+
+  @override
+  String get cancelSheetTitle => 'Cancel device setup?';
+
+  @override
+  String get cancelSheetMessage =>
+      'Your device won\'t be paired. You can set it up later from Home.';
+
+  @override
+  String get cancelSheetKeep => 'Keep setting up';
+
+  @override
+  String get cancelSheetEnd => 'End setup';
 }

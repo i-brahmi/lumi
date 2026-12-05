@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:lume/constants/app_assets.dart';
 import 'package:lume/core/localization/app_localizations.dart';
-import 'package:lume/screens/onboarding/presentation/models/tour_feature.dart';
+import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
 
 class FeatureWheel extends StatefulWidget {
   const FeatureWheel({

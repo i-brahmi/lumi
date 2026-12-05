@@ -29,15 +29,6 @@ class LocalStorageService {
   }
 
   String getLanguage() {
-    return prefs.getString(StorageKeys.languageCode) ?? 'fr';
+    return prefs.getString(StorageKeys.languageCode) ?? 'en';
   }
-
-  // Filters / toggles
-  // Future<void> setOnlineOnly(bool value) async {
-  //   await prefs.setBool(StorageKeys.isOnlineOnly, value);
-  // }
-
-  // bool getOnlineOnly() {
-  //   return prefs.getBool(StorageKeys.isOnlineOnly) ?? false;
-  // }
 }

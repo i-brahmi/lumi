@@ -10,7 +10,7 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   final storage = LocalStorageService(prefs);
 
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

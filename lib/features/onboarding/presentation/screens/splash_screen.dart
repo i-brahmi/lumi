@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:lume/screens/onboarding/presentation/screens/launch_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/launch_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({

@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:lume/features/device_setup/presentation/models/discovered_device.dart';
+import 'package:lume/features/device_setup/screens/cancel_setup_sheet.dart';
+import 'package:lume/features/device_setup/screens/connecting_screen.dart';
+import 'package:lume/features/device_setup/screens/connection_failed_screen.dart';
+import 'package:lume/features/device_setup/screens/device_ready_screen.dart';
+import 'package:lume/features/device_setup/screens/select_device_screen.dart';
+import 'package:lume/features/device_setup/screens/setup_success_screen.dart';
+import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
+import 'package:lume/features/onboarding/presentation/screens/advice_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/analysis_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/detection_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/splash_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/statistics_screen.dart';
+import 'package:lume/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:lume/routes/app_routes.dart';
-import 'package:lume/screens/onboarding/presentation/models/tour_feature.dart';
-import 'package:lume/screens/onboarding/presentation/screens/advice_screen.dart';
-import 'package:lume/screens/onboarding/presentation/screens/analysis_screen.dart';
-import 'package:lume/screens/onboarding/presentation/screens/detection_screen.dart';
-import 'package:lume/screens/onboarding/presentation/screens/splash_screen.dart';
-import 'package:lume/screens/onboarding/presentation/screens/statistics_screen.dart';
-import 'package:lume/screens/onboarding/presentation/screens/welcome_screen.dart';
 
 class RouteGenerator {
   RouteGenerator._();
@@ -39,7 +46,7 @@ class RouteGenerator {
                 _selectFeature(context, TourFeature.detection, next),
             onContinue: () =>
                 Navigator.pushNamed(context, AppRoutes.tourAnalysis),
-            onSkip: () => _goHome(context),
+            onSkip: () => _goToDeviceSetup(context),
           ),
         );
 
@@ -51,7 +58,7 @@ class RouteGenerator {
                 _selectFeature(context, TourFeature.analysis, next),
             onContinue: () =>
                 Navigator.pushNamed(context, AppRoutes.tourStatistics),
-            onSkip: () => _goHome(context),
+            onSkip: () => _goToDeviceSetup(context),
           ),
         );
 
@@ -63,7 +70,7 @@ class RouteGenerator {
                 _selectFeature(context, TourFeature.statistics, next),
             onContinue: () =>
                 Navigator.pushNamed(context, AppRoutes.tourAdvice),
-            onSkip: () => _goHome(context),
+            onSkip: () => _goToDeviceSetup(context),
           ),
         );
 
@@ -73,8 +80,68 @@ class RouteGenerator {
           (context) => AdviceScreen(
             onFeatureSelected: (next) =>
                 _selectFeature(context, TourFeature.advice, next),
-            onFinish: () => _goHome(context),
-            onSkip: () => _goHome(context),
+            onFinish: () => _goToDeviceSetup(context),
+            onSkip: () => _goToDeviceSetup(context),
+          ),
+        );
+
+      case AppRoutes.deviceReady:
+        return _route(
+          settings,
+          (context) => DeviceReadyScreen(
+            onConnect: () =>
+                Navigator.pushNamed(context, AppRoutes.deviceSelect),
+            onSetUpLater: () => _goHome(context),
+          ),
+        );
+
+      case AppRoutes.deviceSelect:
+        return _route(
+          settings,
+          (context) => SelectDeviceScreen(
+            // TODO: replace with the scan results from your BLE cubit.
+            devices: [DiscoveredDevice(id: 'lumi-placeholder')],
+            onDeviceSelected: (device) => Navigator.pushNamed(
+              context,
+              AppRoutes.deviceConnecting,
+              arguments: device,
+            ),
+            onSearchAgain: () {
+              // TODO: context.read<DeviceScanCubit>().scan();
+            },
+            onCancel: () => _confirmCancelSetup(context),
+          ),
+        );
+
+      case AppRoutes.deviceConnecting:
+        return _route(
+          settings,
+          // The selected device is in settings.arguments (DiscoveredDevice).
+          // When your connection cubit emits a result, navigate with
+          // Navigator.pushReplacementNamed(context, AppRoutes.deviceSuccess)
+          // or AppRoutes.deviceFailed.
+          (context) =>
+              ConnectingScreen(onCancel: () => _confirmCancelSetup(context)),
+        );
+
+      case AppRoutes.deviceSuccess:
+        return _route(
+          settings,
+          (context) => SetupSuccessScreen(onOpenLumi: () => _goHome(context)),
+        );
+
+      case AppRoutes.deviceFailed:
+        return _route(
+          settings,
+          (context) => ConnectionFailedScreen(
+            onTryAgain: () => Navigator.pushReplacementNamed(
+              context,
+              AppRoutes.deviceConnecting,
+              arguments: settings.arguments,
+            ),
+            onChooseDifferentDevice: () =>
+                Navigator.pushReplacementNamed(context, AppRoutes.deviceSelect),
+            onCancel: () => _confirmCancelSetup(context),
           ),
         );
 
@@ -103,8 +170,16 @@ class RouteGenerator {
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (_) => false);
   }
 
+  static void _goToDeviceSetup(BuildContext context) {
+    Navigator.pushNamed(context, AppRoutes.deviceReady);
+  }
+
+  static Future<void> _confirmCancelSetup(BuildContext context) async {
+    final endSetup = await showCancelSetupSheet(context);
+    if (endSetup == true && context.mounted) _goHome(context);
+  }
+
   /// Tapping/dragging the wheel jumps to that feature's screen.
-  /// Replaces the current route so "back" still returns to the previous step.
   static void _selectFeature(
     BuildContext context,
     TourFeature current,

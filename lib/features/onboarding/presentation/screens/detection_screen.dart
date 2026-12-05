@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lume/screens/onboarding/presentation/models/tour_feature.dart';
-import 'package:lume/screens/onboarding/widgets/feature_tour_layout.dart';
+import 'package:lume/features/onboarding/presentation/models/tour_feature.dart';
+import 'package:lume/features/onboarding/widgets/feature_tour_layout.dart';
 
-class AnalysisScreen extends StatelessWidget {
-  const AnalysisScreen({
+class DetectionScreen extends StatelessWidget {
+  const DetectionScreen({
     super.key,
     required this.onFeatureSelected,
     required this.onContinue,
@@ -17,7 +17,7 @@ class AnalysisScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FeatureTourLayout(
-      feature: TourFeature.analysis,
+      feature: TourFeature.detection,
       onFeatureSelected: onFeatureSelected,
       onContinue: onContinue,
       onSkip: onSkip,

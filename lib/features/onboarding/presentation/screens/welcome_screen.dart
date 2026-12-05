@@ -104,12 +104,13 @@ class _WelcomeIllustration extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
+            height: 180,
             color: scheme.surfaceContainerHighest,
-            padding: const EdgeInsets.all(16),
             child: Image.asset(
               Assets.sleepingBaby,
-              height: 150,
-              fit: BoxFit.contain,
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
             ),
           ),
           Container(
